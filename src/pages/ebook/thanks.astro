@@ -20,7 +20,7 @@ import { socials } from '@data/socials';
         <h1>Thanks for confirming, labmate!</h1>
         <p class="ebook-intro">
           You're on the list for the free Trustworthy AI Agents ebook. It will land in your inbox
-          as soon as it's ready. Gmail sometimes files my emails under Promotions, so drag one into
+          in late December. Gmail sometimes files my emails under Promotions, so drag one into
           Primary to make sure you don't miss it.
         </p>
       </div>
@@ -60,21 +60,21 @@ import { socials } from '@data/socials';
 <style>
   /* Same as the /ebook/ hero (those styles are scoped to that page). */
   .ebook-hero {
-    padding: var(--space-6) 0;
+    padding: var(--space-4) 0;
     border-bottom: 1px solid var(--line);
   }
   .ebook-hero-inner {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-6);
-    align-items: start;
+    gap: var(--space-4);
+    align-items: center;
   }
   .ebook-hero-text h1 { margin: var(--space-2) 0 var(--space-3); }
   .ebook-intro { max-width: 60ch; margin: 0; }
   .ebook-cover-img {
     display: block;
     width: 100%;
-    max-width: 320px;
+    max-width: 200px;
     height: auto;
     margin: 0 auto;
     border-radius: var(--radius-md);
@@ -85,7 +85,8 @@ import { socials } from '@data/socials';
   .ebook-code p { margin: 0 0 var(--space-4); color: var(--ink-muted); }
 
   @media (min-width: 900px) {
-    .ebook-hero-inner { grid-template-columns: 1fr 300px; gap: var(--space-7); }
-    .ebook-cover-img { margin: 0; }
+    .ebook-hero { padding: var(--space-5) 0; }
+    .ebook-hero-inner { grid-template-columns: 1fr 260px; gap: var(--space-6); }
+    .ebook-cover-img { margin: 0; max-width: 260px; }
   }
 </style>
