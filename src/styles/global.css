@@ -2565,3 +2565,37 @@ html, body { background: var(--page); }
 .social-pill:hover { background: #f2622e; color: #fff; }
 .social-pill:hover svg { color: #fff; }
 .social-pill:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* ---- Page headers (About, Blog, YouTube…): faint sunset wash with a slow drift ---- */
+.page-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.page-header::before,
+.page-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+/* the painting */
+.page-header::before {
+  inset: -8%;
+  background: url('/images/brand/devis-lab-site-hero-plain.jpg') center 60% / cover no-repeat;
+  animation: header-drift 40s ease-in-out infinite alternate;
+  will-change: transform;
+}
+/* soft peach veil so the painting shows at ~20% and text stays crisp */
+.page-header::after {
+  background: linear-gradient(135deg, rgba(255, 247, 236, 0.84) 0%, rgba(255, 232, 220, 0.8) 100%);
+}
+.page-header p { color: var(--ink); }
+@keyframes header-drift {
+  from { transform: scale(1) translate3d(-2%, 1%, 0); }
+  to   { transform: scale(1.08) translate3d(2%, -2%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-header::before { animation: none; }
+}

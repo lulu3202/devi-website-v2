@@ -2,18 +2,20 @@
 interface Props {
   role: string;
   company: string;
-  location: string;
+  location?: string;
+  period?: string;
   note?: string;
   isCurrent?: boolean;
   isTransition?: boolean;
 }
 
-const { role, company, location, note, isCurrent = false, isTransition = false } = Astro.props;
+const { role, company, location, period, note, isCurrent = false, isTransition = false } = Astro.props;
 ---
 
 <div class={`timeline-item${isCurrent ? ' current' : ''}${isTransition ? ' transition' : ''}`}>
   <div class="timeline-dot" aria-hidden="true"></div>
   <p class="timeline-role">{role}</p>
-  <p class="timeline-company">{company} &mdash; {location}</p>
+  <p class="timeline-company">{company}{location && <> &mdash; {location}</>}</p>
+  {period && <p class="timeline-company">{period}</p>}
   {note && <p class="timeline-note">{note}</p>}
 </div>

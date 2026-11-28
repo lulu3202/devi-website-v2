@@ -1,7 +1,8 @@
 export interface TimelineEntry {
   role: string;
   company: string;
-  location: string;
+  location?: string;
+  period?: string;
   note?: string;
   isCurrent?: boolean;
   isTransition?: boolean;
@@ -9,11 +10,16 @@ export interface TimelineEntry {
 
 export const timeline: TimelineEntry[] = [
   {
+    role: 'Product Head, Enterprise Solutions',
+    company: 'Acxelin Agentix',
+    period: 'Full-time · Jul 2026 – Present',
+    isCurrent: true,
+  },
+  {
     role: 'Senior AI Product Manager',
     company: 'Ngenux Solutions',
     location: 'Hyderabad, India',
     note: 'Building AI-powered products while creating content to simplify AI for others.',
-    isCurrent: true,
   },
   {
     role: 'Shift into AI + Content Creation',
