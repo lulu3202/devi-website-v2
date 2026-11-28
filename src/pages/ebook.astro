@@ -35,11 +35,15 @@ const pillars = [
         </div>
       </div>
 
-      <!-- Book cover placeholder: replace this div with an <img> when the cover is ready -->
-      <div class="ebook-cover" aria-label="Book cover coming soon">
-        <span class="t-label">Trustworthy AI Agents</span>
-        <span class="ebook-cover-note">Cover image</span>
-      </div>
+      <!-- Book cover (temporary artwork: The Five Pillars of Trustworthy Agentic AI) -->
+      <img
+        class="ebook-cover-img"
+        src="/images/ebook-cover.webp"
+        alt="The Five Pillars of Trustworthy Agentic AI: Design, Control, Recover, Prove and Operate, shown as five columns holding up a temple."
+        width="1055"
+        height="1491"
+        loading="eager"
+      />
     </div>
   </section>
 
@@ -158,4 +162,14 @@ const pillars = [
   }
   .ebook-also { padding-top: var(--space-4); padding-bottom: var(--space-4); }
   .ebook-also p { margin: 0; font-size: var(--text-small); color: var(--ink-muted); }
+  .ebook-cover-img {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--band-line);
+  }
+  @media (min-width: 900px) { .ebook-cover-img { margin: 0; } }
 </style>
