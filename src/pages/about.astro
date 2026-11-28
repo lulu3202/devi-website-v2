@@ -4,18 +4,20 @@ import TimelineItem from '@components/TimelineItem.astro';
 import CertBadge from '@components/CertBadge.astro';
 import { timeline } from '@data/timeline';
 import { certifications } from '@data/certifications';
+import { positioning, credibility } from '@data/socials';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <BaseLayout
-  title="About | Devi Priya K"
-  description="Senior AI Product Manager and content creator. My story — from technical writing in Chennai to AI product management in India, with Microsoft and Deloitte in between."
+  title="About | Devi Priya K, Applied AI & Agentic Solution Architect"
+  description="Applied AI & Agentic Solution Architect. I help organizations deploy AI agents they can trust: agent architecture, enterprise integration, and actions that can be controlled, verified and recovered."
 >
   <div class="page-header">
     <div class="container">
-      <h1>About Me</h1>
-      <p>My superpower is making complex things simple.</p>
+      <span class="t-label">{positioning.role}</span>
+      <h1 style="margin-top: var(--space-2);">About me</h1>
+      <p>{positioning.headline}</p>
     </div>
   </div>
 
@@ -25,9 +27,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <!-- Bio -->
       <div class="about-intro">
         <div>
-          <!-- TODO: Replace with your preferred photo — currently: about_photo.jpeg -->
+          <!-- Same photo as the homepage -->
           <img
-            src={`${base}/images/about_photo.jpg`}
+            src={`${base}/images/profile.jpeg`}
             alt="Devi Priya K"
             class="about-photo"
             width="280"
@@ -37,6 +39,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
         <div class="about-bio">
           <h2>A little about me.</h2>
+          <p>{positioning.intro}</p>
+          <p class="hero-pull"><span class="pull-mark">{positioning.pullLine}</span></p>
+          <p class="hero-cred">
+            <a href={credibility.href} target="_blank" rel="noopener noreferrer" class="link">{credibility.text}</a>
+          </p>
           <p>
             After earning my Master's in Information Technology Management from UT Dallas,
             I built global experience across product management, security, and technology consulting.
@@ -44,10 +51,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             building products, leading programs, and learning how to align teams to ship effectively.
           </p>
           <p>
-            Today, I'm an AI Product Leader at a startup, building real-world AI systems while sharing hands-on tutorials and open-source projects here.
-          </p>
-          <p>
-            I write beginner-friendly AI tutorials on <a href="https://medium.com/@devipriyakaruppiah" target="_blank" rel="noopener noreferrer" style="color: var(--color-coral); font-weight: 600;">Medium</a> and run a YouTube channel called <a href="https://www.youtube.com/@devislab" target="_blank" rel="noopener noreferrer" style="color: var(--color-coral); font-weight: 600;">Devi's Lab</a> with step-by-step video walkthroughs.
+            I publish the Trustworthy AI Agents series on <a href="https://medium.com/@devipriyakaruppiah" target="_blank" rel="noopener noreferrer" class="link">Medium</a>, with walkthroughs on YouTube at <a href="https://www.youtube.com/@devislab" target="_blank" rel="noopener noreferrer" class="link">Devi's Lab</a> and the code on <a href="https://github.com/lulu3202" target="_blank" rel="noopener noreferrer" class="link">GitHub</a>.
           </p>
         </div>
       </div>
@@ -73,7 +77,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </section>
 
   <!-- Certifications -->
-  <section class="section" style="background: var(--color-surface-alt);">
+  <section class="section band">
     <div class="container">
       <div class="section-header">
         <h2>Certifications</h2>

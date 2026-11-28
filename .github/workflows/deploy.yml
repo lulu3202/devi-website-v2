@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild once a day so new Medium posts appear on /blog/ automatically
+  # (06:00 UTC = 11:30 IST). Scheduled runs use the default branch.
+  schedule:
+    - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:

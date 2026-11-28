@@ -4,3 +4,6 @@ dist/
 .env
 .env.production
 npm-debug.log*
+
+# Brand design kit (local source of truth, not published)
+devis-lab-design-kit.html

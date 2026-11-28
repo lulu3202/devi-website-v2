@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title,
-  description = 'Senior AI Product Manager and content creator. I build with AI and teach what I learn — through writing on Medium and step-by-step videos on YouTube.',
+  description = 'Applied AI & Agentic Solution Architect. I help organizations deploy AI agents they can trust, and share the real code, runs and lessons.',
   ogImage = 'images/circlehead_shot.jpg',
 } = Astro.props;
 
@@ -40,13 +40,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:description" content={description} />
 
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
+    <link rel="apple-touch-icon" href={`${base}/images/brand/devis-lab-avatar-small.png`} />
+    <meta name="theme-color" content="#ffffff" />
 
-    <!-- Inter font -->
+    <!-- Brand fonts: Fredoka (headings), Nunito (body), JetBrains Mono (code) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap"
       rel="stylesheet"
     />
 

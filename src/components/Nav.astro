@@ -6,12 +6,13 @@ const navLinks = [
   { href: base || '/', label: 'Home' },
   { href: `${base}/blog/`, label: 'Blog' },
   { href: `${base}/youtube/`, label: 'YouTube' },
-  { href: `${base}/templates/`, label: 'Templates' },
-  { href: `${base}/author/`, label: 'Book' },
+  { href: `${base}/ebook/`, label: 'Free Ebook' },
+  { href: `${base}/author/`, label: 'The Novel' },
   { href: `${base}/about/`, label: 'About' },
 ];
 
 function isActive(href: string): boolean {
+  if (/^https?:/.test(href)) return false;
   const normalised = href.replace(/\/$/, '');
   const normPath = pathname.replace(/\/$/, '');
   if (normalised === base.replace(/\/$/, '')) {
@@ -23,7 +24,10 @@ function isActive(href: string): boolean {
 
 <nav class="nav" aria-label="Main navigation">
   <div class="container nav-inner">
-    <a href={base || '/'} class="nav-logo">Devi Priya</a>
+    <a href={base || '/'} class="nav-logo" aria-label="Devi’s Lab, home">
+      <img src={`${base}/images/brand/devis-lab-avatar-96.png`} alt="" width="40" height="40" />
+      <span>Devi’s Lab</span>
+    </a>
 
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
       <span></span>

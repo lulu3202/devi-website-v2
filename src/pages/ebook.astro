@@ -1,0 +1,161 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SeriesCards from '@components/SeriesCards.astro';
+import FollowStrip from '@components/FollowStrip.astro';
+import { codeRepoUrl } from '@data/series';
+
+// Pillar colours from the Devi's Lab design system. Pillars are never numbered.
+const pillars = [
+  { name: 'Design',  color: '#3d5aa8', line: 'decide what the agent can do before it runs.' },
+  { name: 'Control', color: '#6b2fd6', line: 'the agent never holds authority of its own.' },
+  { name: 'Recover', color: '#e0a020', line: 'design the undo before you need it.' },
+  { name: 'Prove',   color: '#2fa08c', line: 'evidence comes from the system, not the model.' },
+  { name: 'Operate', color: '#f2622e', line: 'keep it trustworthy over time.' },
+];
+---
+
+<BaseLayout
+  title="Trustworthy AI Agents: free ebook by Devi Priya K"
+  description="Don't trust the model. Contain it. Then prove it works. A practical, free guide to building AI agents you can trust, with one real agent, real code and real runs."
+>
+  <section class="ebook-hero">
+    <div class="container ebook-hero-inner">
+      <div class="ebook-hero-text">
+        <span class="t-label">Free ebook</span>
+        <h1>Trustworthy AI Agents: the free ebook</h1>
+        <p class="ebook-promise">Don't trust the model. Contain it. Then prove it works.</p>
+        <p class="ebook-intro">
+          A practical guide to building AI agents you can trust, using one real agent with
+          real code and real runs. Five pillars, one per chapter.
+        </p>
+
+        <!-- Kit sign-up form (embed provided by Kit; do not edit) -->
+        <div class="ebook-form">
+          <script is:inline async data-uid="15006d8e51" src="https://devi-s-lab.kit.com/15006d8e51/index.js"></script>
+        </div>
+      </div>
+
+      <!-- Book cover placeholder: replace this div with an <img> when the cover is ready -->
+      <div class="ebook-cover" aria-label="Book cover coming soon">
+        <span class="t-label">Trustworthy AI Agents</span>
+        <span class="ebook-cover-note">Cover image</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ebook-narrow">
+      <h2>The five pillars</h2>
+      <ul class="ebook-pillars" role="list">
+        {pillars.map((p) => (
+          <li>
+            <span class="ebook-pillar-dot" style={`background: ${p.color};`} aria-hidden="true"></span>
+            <p><strong>{p.name}:</strong> {p.line}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h2>Who it's for</h2>
+      <p class="ebook-who">Builders, architects and leaders shipping AI agents.</p>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <div class="section-header" style="text-align: left;">
+        <span class="t-label">The series</span>
+        <h2 style="margin-top: var(--space-2);">Read the series so far</h2>
+      </div>
+      <SeriesCards showEbook={false} />
+
+      <div class="ebook-code">
+        <h2>See the code</h2>
+        <p>The agent from the book, open source.</p>
+        <a href={codeRepoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          lulu3202/access-request-agent on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <FollowStrip />
+
+  <div class="container ebook-also">
+    <p>Also by Devi: <a href="/author/" class="link">The Legend of Meenakshi</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .ebook-hero {
+    padding: var(--space-6) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ebook-hero-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .ebook-hero-text h1 { margin: var(--space-2) 0 var(--space-3); }
+  .ebook-promise {
+    font-family: var(--font-heading);
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    margin: 0 0 var(--space-3);
+  }
+  .ebook-intro { max-width: 60ch; margin: 0 0 var(--space-5); }
+  .ebook-form { max-width: 560px; min-height: 120px; }
+
+  .ebook-cover {
+    aspect-ratio: 2 / 3;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    border: 2px dashed var(--band-line);
+    border-radius: var(--radius-md);
+    background: var(--band);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    text-align: center;
+    padding: var(--space-4);
+  }
+  .ebook-cover .t-label { color: var(--ink); }
+  .ebook-cover-note { font-size: var(--text-small); color: var(--ink-muted); }
+
+  .ebook-narrow { max-width: calc(var(--width-article) + 2 * var(--gutter)); }
+  .ebook-narrow h2 { margin: 0 0 var(--space-4); }
+  .ebook-pillars { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: grid; gap: var(--space-3); }
+  .ebook-pillars li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--ground);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+  }
+  .ebook-pillars p { margin: 0; }
+  .ebook-pillar-dot {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+  .ebook-who { font-size: 21px; margin: 0; }
+
+  .ebook-code { margin-top: var(--space-6); }
+  .ebook-code h2 { margin-bottom: var(--space-2); }
+  .ebook-code p { margin: 0 0 var(--space-4); color: var(--ink-muted); }
+
+  @media (min-width: 900px) {
+    .ebook-hero-inner { grid-template-columns: 1fr 300px; gap: var(--space-7); }
+    .ebook-cover { margin: 0; }
+  }
+  .ebook-also { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+  .ebook-also p { margin: 0; font-size: var(--text-small); color: var(--ink-muted); }
+</style>

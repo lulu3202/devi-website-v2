@@ -1,19 +1,25 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import YouTubeEmbed from '@components/YouTubeEmbed.astro';
-import { videos, channelUrl } from '@data/videos';
+import { channelUrl } from '@data/videos';
+import { getYouTubeVideos } from '../lib/youtube';
+
+// Latest uploads from the channel feed (read at build time; rebuilt daily by GitHub Actions)
+const videos = await getYouTubeVideos();
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+}
 ---
 
 <BaseLayout
   title="YouTube | Devi Priya K — Devi's Lab"
-  description="Step-by-step video tutorials on Cloud, AI, and GenAI applications. Subscribe to Devi's Lab on YouTube."
+  description="Walkthroughs of real agent builds: how to design, control and prove AI agents you can trust. Subscribe to Devi's Lab on YouTube."
 >
   <div class="page-header">
     <div class="container">
       <h1>Devi's Lab</h1>
       <p>
-        Step-by-step video tutorials on agentic AI, GenAI tools, and hands-on projects —
-        every tutorial has a matching blog post.
+        Walkthroughs of real agent builds: how to design, control and prove AI agents you can trust.
       </p>
       <div style="margin-top: 1.5rem;">
         <a
@@ -30,15 +36,24 @@ import { videos, channelUrl } from '@data/videos';
 
   <section class="section">
     <div class="container">
-      <div class="grid-2">
-        {videos.map((video) => (
-          <YouTubeEmbed
-            videoId={video.videoId}
-            title={video.title}
-            description={video.description}
-          />
-        ))}
-      </div>
+      {videos.length > 0 ? (
+        <div class="video-grid">
+          {videos.map((v) => (
+            <article class="card video-item">
+              <img class="video-thumb" src={v.thumbnail} alt="" width="480" height="270" loading="lazy" />
+              <div class="video-body">
+                <time class="t-label" datetime={v.date.toISOString()}>{formatDate(v.date)}</time>
+                <h3 class="card-title">
+                  <a href={v.url} class="video-link">{v.title}</a>
+                </h3>
+                <span class="video-cta" aria-hidden="true">Watch on YouTube →</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p>All my videos are on <a href={channelUrl} class="link">the Devi's Lab channel</a>.</p>
+      )}
 
       <div style="margin-top: 3rem;">
         <div class="cta-section">
@@ -60,3 +75,21 @@ import { videos, channelUrl } from '@data/videos';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .video-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
+  @media (min-width: 640px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .video-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .video-item { position: relative; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  /* hqdefault is 4:3 with black bars; crop to 16:9 */
+  .video-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); background: #FFE8DC; }
+  .video-body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); flex: 1; }
+  .video-body .card-title { margin: 0; font-size: 19px; }
+  .video-link { color: var(--ink); }
+  .video-link::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-md); }
+  .video-link:focus-visible { outline: none; }
+  .video-item:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .video-cta { margin-top: auto; padding-top: var(--space-2); font-size: var(--text-small); font-weight: 700; color: var(--brand-orange-ink); }
+  .video-item:hover .video-cta { text-decoration: underline; text-underline-offset: 3px; }
+</style>

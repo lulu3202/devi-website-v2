@@ -1,0 +1,31 @@
+---
+// Cards for the Trustworthy AI Agents series. Data lives in src/data/series.ts.
+import { seriesPosts, ebookPath, seriesLabel } from '@data/series';
+
+interface Props { showEbook?: boolean }
+const { showEbook = true } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="series-grid">
+  {seriesPosts.map((post, i) => (
+    <article class="card series-card">
+      <span class="t-label">{seriesLabel(i)} · {post.publication}</span>
+      <h3 class="card-title">
+        <a href={post.url} target="_blank" rel="noopener noreferrer" class="series-card-link">{post.title}</a>
+      </h3>
+      {post.summary && <p class="card-desc">{post.summary}</p>}
+      <span class="series-card-cta" aria-hidden="true">Read the post →</span>
+    </article>
+  ))}
+  {showEbook && (
+    <article class="card card-featured series-card">
+      <span class="t-label">Free ebook</span>
+      <h3 class="card-title">
+        <a href={`${base}${ebookPath}`} class="series-card-link">Trustworthy AI Agents</a>
+      </h3>
+      <p class="card-desc">Five pillars, one real agent, real code and runs.</p>
+      <span class="series-card-cta" aria-hidden="true">Get it free →</span>
+    </article>
+  )}
+</div>

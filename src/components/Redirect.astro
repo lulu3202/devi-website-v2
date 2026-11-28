@@ -1,0 +1,20 @@
+---
+// Static redirect page (GitHub Pages has no server redirects).
+// Relative target so it works in local preview and in production.
+interface Props { to: string }
+const { to } = Astro.props;
+const canonical = new URL(to, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to {to}</title>
+    <meta http-equiv="refresh" content={`0;url=${to}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+  </head>
+  <body>
+    <a href={to}>Redirecting to {to}</a>
+  </body>
+</html>
