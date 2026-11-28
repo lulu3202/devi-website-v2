@@ -17,6 +17,8 @@ const pillars = [
 <BaseLayout
   title="Trustworthy AI Agents: free ebook by Devi Priya K"
   description="Don't trust the model. Contain it. Then prove it works. A practical, free guide to building AI agents you can trust, with one real agent, real code and real runs."
+  ogImage="https://devislabai.com/images/trustworthy-ai-agents-og.jpg"
+  ogImageAlt="Trustworthy AI Agents by Devi Priya K, free ebook cover"
 >
   <section class="ebook-hero">
     <div class="container ebook-hero-inner">
@@ -29,20 +31,20 @@ const pillars = [
           A practical guide to building AI agents you can trust, using one real agent with
           real code and real runs. Five pillars, one per chapter.
         </p>
-
-        <!-- Kit sign-up form (embed provided by Kit; do not edit) -->
-        <div class="ebook-form">
-          <script is:inline async data-uid="15006d8e51" src="https://devi-s-lab.kit.com/15006d8e51/index.js"></script>
-        </div>
       </div>
 
-      <!-- Book cover (temporary artwork: The Five Pillars of Trustworthy Agentic AI) -->
+      <!-- Kit sign-up form (embed provided by Kit; do not edit) -->
+      <div class="ebook-form">
+        <script is:inline async data-uid="15006d8e51" src="https://devi-s-lab.kit.com/15006d8e51/index.js"></script>
+      </div>
+
+      <!-- Book cover -->
       <img
         class="ebook-cover-img"
-        src="/images/ebook-cover.webp"
-        alt="The Five Pillars of Trustworthy Agentic AI: Design, Control, Recover, Prove and Operate, shown as five columns holding up a temple."
-        width="1055"
-        height="1491"
+        src="/images/trustworthy-ai-agents-cover.webp"
+        alt="Trustworthy AI Agents by Devi Priya K, free ebook cover"
+        width="800"
+        height="1200"
         loading="eager"
       />
     </div>
@@ -92,15 +94,22 @@ const pillars = [
 
 <style>
   .ebook-hero {
-    padding: var(--space-6) 0;
+    padding: var(--space-5) 0;
     border-bottom: 1px solid var(--line);
   }
+  /* Mobile: text, form, cover. Desktop: text across the top, then form and cover side by side. */
   .ebook-hero-inner {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-6);
+    grid-template-areas: "text" "form" "cover";
+    gap: var(--space-4);
     align-items: start;
   }
+  .ebook-hero-text { grid-area: text; }
+  .ebook-form { grid-area: form; }
+  .ebook-cover-img { grid-area: cover; }
+  /* Less space between the hero and the next section */
+  .ebook-hero + .section { padding-top: var(--space-6); }
   .ebook-hero-text h1 { margin: var(--space-2) 0 var(--space-3); }
   .ebook-promise {
     font-family: var(--font-heading);
@@ -110,7 +119,7 @@ const pillars = [
     color: var(--ink);
     margin: 0 0 var(--space-3);
   }
-  .ebook-intro { max-width: 60ch; margin: 0 0 var(--space-5); }
+  .ebook-intro { max-width: 60ch; margin: 0; }
   .ebook-form { max-width: 560px; min-height: 120px; }
 
   .ebook-cover {
@@ -158,7 +167,12 @@ const pillars = [
   .ebook-code p { margin: 0 0 var(--space-4); color: var(--ink-muted); }
 
   @media (min-width: 900px) {
-    .ebook-hero-inner { grid-template-columns: 1fr 300px; gap: var(--space-7); }
+    .ebook-hero-inner {
+      grid-template-columns: minmax(0, 560px) 320px;
+      grid-template-areas: "text text" "form cover";
+      column-gap: var(--space-7);
+      row-gap: var(--space-5);
+    }
     .ebook-cover { margin: 0; }
   }
   .ebook-also { padding-top: var(--space-4); padding-bottom: var(--space-4); }
@@ -166,13 +180,13 @@ const pillars = [
   .ebook-cover-img {
     display: block;
     width: 100%;
-    max-width: 320px;
+    max-width: 220px;
     height: auto;
-    margin: 0 auto;
+    margin: 0;
     border-radius: var(--radius-md);
     border: 1px solid var(--band-line);
   }
-  @media (min-width: 900px) { .ebook-cover-img { margin: 0; } }
+  @media (min-width: 900px) { .ebook-cover-img { max-width: 320px; } }
   .ebook-when {
     margin: 0 0 var(--space-3);
     font-size: var(--text-small);

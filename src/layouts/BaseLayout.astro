@@ -7,6 +7,7 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   noindex?: boolean;
 }
 
@@ -14,11 +15,14 @@ const {
   title,
   description = 'Applied AI & Agentic Solution Architect. I help organizations deploy AI agents they can trust, and share the real code, runs and lessons.',
   ogImage = 'images/circlehead_shot.jpg',
+  ogImageAlt,
   noindex = false,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// A full URL (https://...) is used as is; otherwise the path is relative to the site root.
+const ogImageURL = /^https?:\/\//.test(ogImage) ? ogImage : `${base}/${ogImage}`;
 ---
 
 <!DOCTYPE html>
@@ -35,12 +39,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content={`${base}/${ogImage}`} />
+    <meta property="og:image" content={ogImageURL} />
+    {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+    {ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt} />}
 
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
