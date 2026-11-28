@@ -1,42 +1,67 @@
 # CLAUDE.md
 
 ## Repo Overview
-- Astro-based personal brand site for Devi Priya K
-- Deployed at devislabai.com via GitHub Pages
-- Cloudflare Pages migration planned (not done yet)
+- Astro-based personal brand site for Devi Priya K (Devi's Lab)
+- Deployed at devislabai.com via GitHub Pages (`.github/workflows/deploy.yml`)
+- Deploys on every push to `main`, and rebuilds daily at 06:00 UTC to pick up new Medium posts
+- Domain registered at Namecheap
+- Cloudflare Pages migration: not planned for now
 
 ## Key File Paths
+- Layout: src/layouts/BaseLayout.astro (pass `noindex` to keep a page out of search engines)
+- Global styles and brand tokens: src/styles/global.css
 - Blog page: src/pages/blog/index.astro
+- Medium RSS reader: src/lib/medium.ts
+- Free ebook page: src/pages/ebook.astro (/ebook/)
+- Ebook thank-you page: src/pages/ebook/thanks.astro (/ebook/thanks/)
+- Series data (Trustworthy AI Agents posts, code repo link): src/data/series.ts
+- Social links: src/data/socials.ts
 - Templates page: src/pages/templates/index.astro
 - GEO template standalone page: src/pages/templates/geo-checklist.astro
-- Blog posts: src/content/blog/ (MDX files)
+- Older on-site blog posts: src/content/blog/ (MDX files)
 - Public assets: public/
 - llms.txt: public/llms.txt
 
+## Pages
+- Nav: Home, Blog, YouTube, Free Ebook, The Novel (/author/), About
+- /ebook/: free ebook landing page with the Kit sign-up form, the five pillars, the series cards
+  and the GitHub link
+- /ebook/thanks/: shown after someone confirms their email (Kit's confirmation redirect).
+  Same look as /ebook/ but no Kit form, not in the nav, `noindex`
+
+## Blog
+- New posts are published on Medium. /blog/ reads the Medium RSS feed
+  (https://medium.com/feed/@devipriyakaruppiah) at build time, so there's nothing to add here
+- The feed only holds the 10 most recent posts; a feed error never fails the build (the page
+  falls back to a link to Medium)
+- Older posts that live on this site stay as MDX in src/content/blog/, listed under "Older posts"
+- To add a post to the Trustworthy AI Agents series cards (homepage and /ebook/), append it to
+  `seriesPosts` in src/data/series.ts
+
 ## Content Conventions
-- Blog posts are MDX files in src/content/blog/
-- Each post has frontmatter: title, description, date, tags, cover image
+- Each MDX post has frontmatter: title, description, date, tags, cover image
 - Cover images live in public/images/
-- External Medium posts get summary cards on /blog/ page — NOT full MDX posts
-- Summary cards link to Medium, YouTube, and /templates/
 - Template pages are standalone HTML files with NO site layout, nav, or global CSS
 
-## Brand Colors
-- Dark Ink: #1A1814
-- Burnt Orange: #D45C2E
-- Cream: #F5F2EC
+## Brand (Devi's Lab design system)
+- Main brand orange: `--brand-orange` #f58a3d (fills only, never text)
+- Accent orange: #f2622e (social pills, borders; also the Operate pillar colour)
+- Other colour tokens in global.css: `--brand-orange-ink` #c2410c (links, primary buttons,
+  labels), `--ink` #262626,
+  `--ink-muted` #6f6a66, `--ground` #ffffff, `--line` #ece6e0
+- Pillar colours: Design #3d5aa8, Control #6b2fd6, Recover #e0a020, Prove #2fa08c,
+  Operate #f2622e. Pillars are never numbered
+- Source of truth: devis-lab-design-kit.html (local only, gitignored)
 
 ## Fonts
-- DM Serif Display (headings)
-- DM Sans (body)
-- DM Mono (code/accent)
+- Fredoka (headings)
+- Nunito (body)
+- JetBrains Mono (code)
 
 ## Content Publishing Workflow
-1. Blog post written and published on Medium first
-2. Summary card added to /blog/ page via this repo
-3. Template (if any) added to /templates/ as standalone HTML
-4. YouTube video published and linked in Medium post
-5. Summary card links to: Medium post + YouTube + template
+1. Blog post written and published on Medium first; /blog/ picks it up on the next build
+2. Template (if any) added to /templates/ as standalone HTML
+3. YouTube video published and linked in the Medium post
 
 ## Current Content
 - GEO blog post: live on Medium https://medium.com/@devipriyakaruppiah/getting-started-with-generative-engine-optimization-geo-a-guide-for-bloggers-79c5b2c9d0d0
@@ -45,11 +70,10 @@
 - llms.txt: added May 2026
 
 ## Pending
-- Cloudflare Pages migration (after current workflow proven)
 - FAQPage JSON-LD schema per blog post (parked for now)
 
 ## Notes for Claude Code
 - Always check existing card/component patterns before adding new ones — match exactly
 - Standalone template pages must never inherit site layout
 - Run /compact at start of sessions older than 1 week
-- New summary cards go at TOP of blog list (newest first)
+- Pushing to `main` deploys the live site, so don't push without approval
