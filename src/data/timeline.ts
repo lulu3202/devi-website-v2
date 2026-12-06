@@ -19,6 +19,7 @@ export const timeline: TimelineEntry[] = [
     role: 'Senior AI Product Manager',
     company: 'Ngenux Solutions',
     location: 'Hyderabad, India',
+    period: 'Jun 2025 – Jun 2026',
     note: 'Building AI-powered products while creating content to simplify AI for others.',
   },
   {

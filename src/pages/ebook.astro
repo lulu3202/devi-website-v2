@@ -26,7 +26,6 @@ const pillars = [
         <span class="t-label">Free ebook</span>
         <h1>Trustworthy AI Agents: the free ebook</h1>
         <p class="ebook-promise">Don't trust the model. Contain it. Then prove it works.</p>
-        <p class="ebook-when">Coming late December 2026. Sign up to get it first.</p>
         <p class="ebook-intro">
           A practical guide to building AI agents you can trust, using one real agent with
           real code and real runs. Five pillars, one per chapter.
@@ -34,7 +33,7 @@ const pillars = [
       </div>
 
       <!-- Kit sign-up form (embed provided by Kit; do not edit) -->
-      <div class="ebook-form">
+      <div class="ebook-form" id="signup">
         <script is:inline async data-uid="15006d8e51" src="https://devi-s-lab.kit.com/15006d8e51/index.js"></script>
       </div>
 
@@ -187,10 +186,4 @@ const pillars = [
     border: 1px solid var(--band-line);
   }
   @media (min-width: 900px) { .ebook-cover-img { max-width: 320px; } }
-  .ebook-when {
-    margin: 0 0 var(--space-3);
-    font-size: var(--text-small);
-    font-weight: 700;
-    color: var(--brand-orange-ink);
-  }
 </style>

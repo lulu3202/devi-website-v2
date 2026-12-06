@@ -6,6 +6,11 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
+    name: 'Claude Certified Architect (Professional)',
+    issuer: 'Anthropic',
+    url: 'https://www.credly.com/earner/earned/badge/37181d17-26e0-4520-a2fe-e2fd8e5616f7',
+  },
+  {
     name: 'Generative AI Engineer Associate',
     issuer: 'Databricks',
     url: 'https://credentials.databricks.com/0215e507-0732-4089-9ea0-9c62423920b5#acc.hpPv1i6s', // TODO: add your Credly/Databricks credential URL

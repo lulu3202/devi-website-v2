@@ -1,12 +1,13 @@
 // "Trustworthy AI Agents" series.
 // To add a new post: append one object to `seriesPosts`. The homepage and /ebook/
 // pick it up automatically; the "Free ebook" card always stays last on the homepage.
-// Labels: the first post is the Intro, then Part 1, Part 2, ... (see seriesLabel).
+// Labels: "Intro", then the pillar name. Pillars are never numbered.
 
 export interface SeriesPost {
+  label: string;       // shown as the card eyebrow: "Intro" or the pillar name (pillars are never numbered)
   title: string;
   url: string;
-  publication: string; // shown as the card eyebrow
+  publication: string; // shown after the label
   summary?: string;    // optional one-liner under the title
 }
 
@@ -14,19 +15,42 @@ export const seriesName = 'Trustworthy AI Agents';
 
 export const seriesPosts: SeriesPost[] = [
   {
+    label: 'Intro',
     title: 'The Hidden Architecture Problem Behind AI Agents',
     url: 'https://medium.com/towards-artificial-intelligence/the-hidden-architecture-problem-behind-ai-agents-ecca362a958a',
     publication: 'Towards AI',
   },
   {
+    label: 'Design',
     title: 'I Tried to Trick My AI Agent Into Skipping a Security Check',
     url: 'https://pub.towardsai.net/trustworthy-ai-agents-the-design-pillar-bed3ed44b921',
+    publication: 'Towards AI',
+  },
+  {
+    label: 'Control',
+    title: 'Your AI Agent Needs Checks in Code, Not a Longer Prompt',
+    url: 'https://pub.towardsai.net/your-ai-agent-needs-checks-in-code-not-a-longer-prompt-6fbf4b34d9e6',
+    publication: 'Towards AI',
+  },
+  {
+    label: 'Recover',
+    title: 'Your AI Agent Needs an Undo, Not Just Guardrails',
+    url: 'https://pub.towardsai.net/your-ai-agent-needs-an-undo-not-just-guardrails-96d903d6ee3a',
+    publication: 'Towards AI',
+  },
+  {
+    label: 'Prove',
+    title: 'Your AI Agent Scored 95% on Its Tests. One Run in Three Told a Different Story',
+    url: 'https://pub.towardsai.net/eefd48b68fa4',
+    publication: 'Towards AI',
+  },
+  {
+    label: 'Operate',
+    title: 'Your AI Agent Needs Watching After Launch, Not Just a Good Model',
+    url: 'https://pub.towardsai.net/your-ai-agent-needs-watching-after-launch-not-just-a-good-model-7b7ef7d43331',
     publication: 'Towards AI',
   },
 ];
 
 export const ebookPath = '/ebook/';
 export const codeRepoUrl = 'https://github.com/lulu3202/access-request-agent';
-
-// First post = "Intro"; every later post = "Part N" (Design post is Part 1).
-export const seriesLabel = (index: number) => (index === 0 ? 'Intro' : `Part ${index}`);

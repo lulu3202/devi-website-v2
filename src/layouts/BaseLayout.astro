@@ -14,15 +14,18 @@ interface Props {
 const {
   title,
   description = 'Applied AI & Agentic Solution Architect. I help organizations deploy AI agents they can trust, and share the real code, runs and lessons.',
-  ogImage = 'images/circlehead_shot.jpg',
+  ogImage = 'https://devislabai.com/images/circlehead_shot.jpg',
   ogImageAlt,
   noindex = false,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-// A full URL (https://...) is used as is; otherwise the path is relative to the site root.
-const ogImageURL = /^https?:\/\//.test(ogImage) ? ogImage : `${base}/${ogImage}`;
+// Social cards need a full URL. A full URL (https://...) is used as is; a path is made
+// absolute against the site (https://devislabai.com).
+const ogImageURL = /^https?:\/\//.test(ogImage)
+  ? ogImage
+  : new URL(`${base}/${ogImage.replace(/^\//, '')}`, Astro.site).href;
 ---
 
 <!DOCTYPE html>
