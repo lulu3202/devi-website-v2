@@ -1,4 +1,60 @@
 ---
-import Redirect from '@components/Redirect.astro';
+// Was a redirect to /ebook/; now the Books landing page. /ebook/ and /author/ are unchanged.
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const books = [
+  {
+    label: 'Free ebook',
+    title: 'Trustworthy AI Agents',
+    desc: 'A free ebook for people building AI agents: five pillars, one real agent, real code and runs.',
+    cover: 'images/trustworthy-ai-agents-cover.webp',
+    alt: 'Trustworthy AI Agents by Devi Priya K, ebook cover',
+    cta: 'Download free',
+    href: `${base}/ebook/`,
+  },
+  {
+    label: 'Historical fiction',
+    title: 'The Legend of Meenakshi',
+    desc: 'A historical fiction novel: before she was worshipped as a goddess, she ruled as a queen.',
+    cover: 'images/meenakshi-cover.jpg',
+    alt: 'The Legend of Meenakshi by Devi Priya Karuppiah, book cover',
+    cta: 'Explore the novel',
+    href: `${base}/author/`,
+  },
+];
 ---
-<Redirect to="/ebook/" />
+
+<BaseLayout
+  title="Books | Devi Priya K"
+  description="Books by Devi Priya K: Trustworthy AI Agents, a free ebook for people building AI agents, and The Legend of Meenakshi, a historical fiction novel."
+>
+  <div class="page-header">
+    <div class="container">
+      <span class="t-label">Books</span>
+      <h1 style="margin-top: var(--space-2);">My books</h1>
+      <p>One for people building AI agents, one for lovers of history and story.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2 book-grid">
+        {books.map((b) => (
+          <article class="card book-card">
+            <a href={b.href} class="book-card-cover" tabindex="-1" aria-hidden="true">
+              <img src={`${base}/${b.cover}`} alt="" width="200" height="300" loading="eager" />
+            </a>
+            <div class="book-card-body">
+              <span class="t-label">{b.label}</span>
+              <h2 class="card-title">{b.title}</h2>
+              <p class="card-desc">{b.desc}</p>
+              <a href={b.href} class="btn btn-primary">{b.cta}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -14,6 +14,9 @@
 - Medium RSS reader: src/lib/medium.ts
 - Free ebook page: src/pages/ebook.astro (/ebook/)
 - Ebook thank-you page: src/pages/ebook/thanks.astro (/ebook/thanks/)
+- Books page: src/pages/books.astro (/books/)
+- Contact page: src/pages/contact.astro (/contact/); photo is public/images/contact-photo.jpg
+- Social pill row with icons (homepage hero, /contact/): src/components/SocialPills.astro
 - Series data (Trustworthy AI Agents posts, code repo link): src/data/series.ts
 - Social links: src/data/socials.ts
 - Templates page: src/pages/templates/index.astro
@@ -23,11 +26,16 @@
 - llms.txt: public/llms.txt
 
 ## Pages
-- Nav: Home, Blog, YouTube, Free Ebook, The Novel (/author/), About
+- Nav: Blog, YouTube, Books, About, Contact (no Home item; the logo links to /).
+  "Books" also shows as active on /ebook/ and /author/
 - /ebook/: free ebook landing page with the Kit sign-up form, the five pillars, the series cards
   and the GitHub link
 - /ebook/thanks/: shown after someone confirms their email (Kit's confirmation redirect).
   Same look as /ebook/ but no Kit form, not in the nav, `noindex`
+- /books/: two book cards (Trustworthy AI Agents → /ebook/, The Legend of Meenakshi → /author/).
+  /ebook/ and /author/ URLs are shared publicly, so keep them as they are
+- /contact/: photo hero, "Reach out if you want to…" cards, Email/LinkedIn buttons, social pills.
+  The homepage "Follow me for more" strip links to it via `<FollowStrip sayHello />`
 
 ## Blog
 - New posts are published on Medium. /blog/ reads the Medium RSS feed

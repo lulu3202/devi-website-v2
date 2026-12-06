@@ -2,16 +2,18 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pathname = Astro.url.pathname;
 
-const navLinks = [
-  { href: base || '/', label: 'Home' },
+// The logo links home, so there is no "Home" item.
+// `also`: other sections that count as this item (the book pages sit under Books).
+const navLinks: { href: string; label: string; also?: string[] }[] = [
   { href: `${base}/blog/`, label: 'Blog' },
   { href: `${base}/youtube/`, label: 'YouTube' },
-  { href: `${base}/ebook/`, label: 'Free Ebook' },
-  { href: `${base}/author/`, label: 'The Novel' },
+  { href: `${base}/books/`, label: 'Books', also: [`${base}/ebook/`, `${base}/author/`] },
   { href: `${base}/about/`, label: 'About' },
+  { href: `${base}/contact/`, label: 'Contact' },
 ];
 
-function isActive(href: string): boolean {
+function isActive(href: string, also: string[] = []): boolean {
+  if (also.some((h) => isActive(h))) return true;
   if (/^https?:/.test(href)) return false;
   const normalised = href.replace(/\/$/, '');
   const normPath = pathname.replace(/\/$/, '');
@@ -40,8 +42,8 @@ function isActive(href: string): boolean {
         <li>
           <a
             href={link.href}
-            class={`nav-link${isActive(link.href) ? ' active' : ''}`}
-            aria-current={isActive(link.href) ? 'page' : undefined}
+            class={`nav-link${isActive(link.href, link.also) ? ' active' : ''}`}
+            aria-current={isActive(link.href, link.also) ? 'page' : undefined}
           >
             {link.label}
           </a>

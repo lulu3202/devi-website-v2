@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SocialPills from '@components/SocialPills.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const reasons = [
+  { title: 'Talk agentic AI', desc: 'Architecture, trust, and building agents that work.' },
+  { title: 'Join your podcast or event', desc: 'Conversations on AI agents and trustworthy AI.' },
+  { title: 'Chat about my books', desc: 'Trustworthy AI Agents or The Legend of Meenakshi.' },
+];
+---
+
+<BaseLayout
+  title="Contact | Devi Priya K"
+  description="Get in touch with Devi Priya K: talk agentic AI and trustworthy AI agents, invite me onto your podcast, event or community, or chat about my books."
+>
+  <div class="page-header">
+    <div class="container">
+      <div class="about-intro contact-hero">
+        <img
+          src={`${base}/images/contact-photo.jpg`}
+          alt="Devi Priya K"
+          class="about-photo"
+          width="280"
+          height="340"
+          loading="eager"
+        />
+        <div>
+          <span class="t-label">Contact</span>
+          <h1 style="margin-top: var(--space-2);">Let's build AI agents people can trust.</h1>
+          <p>Always happy to meet curious people from anywhere in the world.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header" style="text-align: left;">
+        <h2>Reach out if you want to…</h2>
+      </div>
+      <div class="grid-3">
+        {reasons.map((r) => (
+          <article class="card">
+            <h3 class="card-title">{r.title}</h3>
+            <p class="card-desc" style="margin: 0;">{r.desc}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="contact-actions">
+        <div class="contact-grid">
+          <a href="mailto:hello@devislabai.com" class="btn btn-primary">Email me</a>
+          <a
+            href="https://www.linkedin.com/in/devipriyak/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            Connect on LinkedIn
+          </a>
+        </div>
+        <SocialPills class="contact-socials" />
+        <p class="contact-note">I usually reply within 3–4 days.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
