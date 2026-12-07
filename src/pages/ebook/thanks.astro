@@ -3,13 +3,14 @@
 // confirmation redirect). No sign-up form here, not in the nav, and noindex.
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SeriesCards from '@components/SeriesCards.astro';
-import FollowStrip from '@components/FollowStrip.astro';
-import { codeRepoUrl } from '@data/series';
+import { codeRepoUrl, ebookPdfPath } from '@data/series';
 import { socials } from '@data/socials';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <BaseLayout
-  title="Thanks for confirming | Trustworthy AI Agents"
+  title="You're on the list | Trustworthy AI Agents"
   description="You're on the list for the free Trustworthy AI Agents ebook."
   ogImage="https://devislabai.com/images/trustworthy-ai-agents-og.jpg"
   ogImageAlt="Trustworthy AI Agents by Devi Priya K, free ebook cover"
@@ -18,21 +19,17 @@ import { socials } from '@data/socials';
   <section class="ebook-hero">
     <div class="container ebook-hero-inner">
       <div class="ebook-hero-text">
-        <span class="t-label">You're in</span>
-        <h1>Thanks for confirming, labmate!</h1>
+        <span class="t-label">Free ebook</span>
+        <h1>You're on the list</h1>
         <p class="ebook-intro">
-          You're on the list for the free Trustworthy AI Agents ebook, and it's on its way to your
-          inbox. Gmail sometimes files my emails under Promotions, so drag one into
-          Primary to make sure you don't miss it.
+          Your copy of Trustworthy AI Agents is on its way to your inbox, and you'll hear from me
+          when edition 1.1 is out. Can't wait? Download it now.
         </p>
-
-        <div class="ebook-code">
-          <h2>See the code</h2>
-          <p>The agent from the book, open source.</p>
-          <a href={codeRepoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-            lulu3202/access-request-agent on GitHub
-          </a>
-        </div>
+        <a href={ebookPdfPath} class="btn btn-primary ebook-download">Download the PDF</a>
+        <p class="ebook-code">
+          All the code is on GitHub:
+          <a href={codeRepoUrl} target="_blank" rel="noopener noreferrer" class="link">github.com/lulu3202/access-request-agent</a>
+        </p>
       </div>
 
       <img
@@ -49,14 +46,17 @@ import { socials } from '@data/socials';
   <section class="section band">
     <div class="container">
       <div class="section-header" style="text-align: left;">
-        <span class="t-label">While you wait</span>
-        <h2 style="margin-top: var(--space-2);">Read the series so far</h2>
+        <h2>Go deeper</h2>
+        <p>Read the series on Medium:</p>
       </div>
       <SeriesCards showEbook={false} />
+      <div class="ebook-more">
+        <a href={socials.youtube.href} target="_blank" rel="noopener noreferrer" class="btn btn-outline">YouTube channel</a>
+        <a href={codeRepoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">Code on GitHub</a>
+        <a href={`${base}/contact/`} class="btn btn-outline">Contact me</a>
+      </div>
     </div>
   </section>
-
-  <FollowStrip label="Follow along" links={[socials.x, socials.youtube, socials.linkedin]} />
 </BaseLayout>
 
 <style>
@@ -82,9 +82,9 @@ import { socials } from '@data/socials';
     border-radius: var(--radius-md);
     border: 1px solid var(--band-line);
   }
-  .ebook-code { margin-top: var(--space-5); }
-  .ebook-code h2 { margin-bottom: var(--space-2); }
-  .ebook-code p { margin: 0 0 var(--space-4); color: var(--ink-muted); }
+  .ebook-download { margin-top: var(--space-4); }
+  .ebook-code { margin: var(--space-4) 0 0; overflow-wrap: anywhere; }
+  .ebook-more { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
   /* Less space between the hero and the next section */
   .ebook-hero + .section { padding-top: var(--space-6); }
 

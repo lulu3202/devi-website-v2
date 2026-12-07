@@ -2,7 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SeriesCards from '@components/SeriesCards.astro';
 import FollowStrip from '@components/FollowStrip.astro';
-import { codeRepoUrl } from '@data/series';
+import { codeRepoUrl, ebookPdfPath } from '@data/series';
 
 // Pillar colours from the Devi's Lab design system. Pillars are never numbered.
 const pillars = [
@@ -30,10 +30,13 @@ const pillars = [
           A practical guide to building AI agents you can trust, using one real agent with
           real code and real runs. Five pillars, one per chapter.
         </p>
+        <a href={ebookPdfPath} class="btn btn-primary ebook-download">Download it free (no sign-up)</a>
       </div>
 
-      <!-- Kit sign-up form (embed provided by Kit; do not edit) -->
       <div class="ebook-form" id="signup">
+        <h2>Get new editions</h2>
+        <p>Want edition 1.1 and what I build next on trustworthy agents? Leave your email.</p>
+        <!-- Kit sign-up form (embed provided by Kit; do not edit) -->
         <script is:inline async data-uid="15006d8e51" src="https://devi-s-lab.kit.com/15006d8e51/index.js"></script>
       </div>
 
@@ -119,7 +122,10 @@ const pillars = [
     margin: 0 0 var(--space-3);
   }
   .ebook-intro { max-width: 60ch; margin: 0; }
+  .ebook-download { margin-top: var(--space-4); }
   .ebook-form { max-width: 560px; min-height: 120px; }
+  .ebook-form h2 { margin: 0 0 var(--space-2); }
+  .ebook-form p { margin: 0 0 var(--space-3); }
 
   .ebook-cover {
     aspect-ratio: 2 / 3;
@@ -164,6 +170,7 @@ const pillars = [
   .ebook-code { margin-top: var(--space-6); }
   .ebook-code h2 { margin-bottom: var(--space-2); }
   .ebook-code p { margin: 0 0 var(--space-4); color: var(--ink-muted); }
+  .ebook-code .btn { white-space: normal; line-height: 1.3; }
 
   @media (min-width: 900px) {
     .ebook-hero-inner {

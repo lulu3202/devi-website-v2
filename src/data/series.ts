@@ -53,4 +53,6 @@ export const seriesPosts: SeriesPost[] = [
 ];
 
 export const ebookPath = '/ebook/';
+// Public address of the ebook PDF. Never change it: new editions replace the file in public/ebook/.
+export const ebookPdfPath = '/ebook/trustworthy-ai-agents.pdf';
 export const codeRepoUrl = 'https://github.com/lulu3202/access-request-agent';
