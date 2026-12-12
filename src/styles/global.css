@@ -3140,7 +3140,8 @@ h1 em, h2 em { font-style: italic; color: var(--brand-purple); }
   position: absolute;
   left: 100%;
   top: 0.35em;
-  margin: 0 0 0 clamp(16px, 2vw, 28px);
+  /* room for the arrow (0.9em) plus a small gap before the title */
+  margin: 0 0 0 1.3em;
   white-space: nowrap;
   max-width: none;
   font-size: clamp(30px, 3vw, 42px);
@@ -3155,9 +3156,12 @@ h1 em, h2 em { font-style: italic; color: var(--brand-purple); }
   bottom: 0.1em;
   width: 0.9em;
   height: 0.6em;
-  margin-right: 0.15em;
+  margin-right: 0.12em;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M34 4 C 24 4, 12 8, 5 19 M5 19 L 4 10 M5 19 L 13 16' fill='none' stroke='%23C2410C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+/* Let the title text, not the underline, set the width, so the note sits
+   the same distance from every title (the underline was wider than "Blog"). */
+.page-title h1::after { width: min(clamp(120px, 14vw, 180px), 100%); }
 @media (max-width: 899px) {
   .page-title { display: block; }
   .page-header .page-note { position: static; display: inline-block; margin: 0 0 var(--space-3); font-size: clamp(26px, 6vw, 32px); transform: rotate(-3deg); transform-origin: left; }
@@ -3285,3 +3289,24 @@ a.print:hover, .print--lift:hover { transform: rotate(calc(var(--tilt) / 2)) tra
 
 /* Credential chips on About, same chips as the home hero */
 .about-bio .cred-chips { margin: var(--space-4) 0 var(--space-5); }
+
+/* Contact: profile links as notebook stickers, so they hold their own
+   next to the Email me and LinkedIn buttons */
+.contact-socials .social-pill {
+  background: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(var(--tilt, -1deg));
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+}
+.contact-socials li:nth-child(even) .social-pill { --tilt: 1deg; }
+.contact-socials .social-pill svg { color: var(--brand-orange-ink); }
+.contact-socials .social-pill:hover {
+  background: var(--brand-orange-ink);
+  border-color: var(--ink);
+  color: #fff;
+  transform: translate(-2px, -2px) rotate(0deg);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.contact-socials .social-pill:hover svg { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .contact-socials .social-pill { transition: none; } }
