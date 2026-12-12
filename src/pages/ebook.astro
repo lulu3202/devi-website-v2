@@ -2,20 +2,13 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SeriesCards from '@components/SeriesCards.astro';
 import FollowStrip from '@components/FollowStrip.astro';
-import { codeRepoUrl, ebookPdfPath, scorecard } from '@data/series';
+import { codeRepoUrl, ebookPdfPath, scorecard, pillars } from '@data/series';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Facts shown as chips under the title. Page count from the current PDF (edition 1.0).
 const facts = ['Free PDF', 'No sign-up', '87 pages', 'Five pillars, one per chapter'];
 
-// Pillar colours from the Devi's Lab design system. Pillars are never numbered.
-const pillars = [
-  { name: 'Design',  color: '#3d5aa8', line: 'decide what the agent can do before it runs.' },
-  { name: 'Control', color: '#6b2fd6', line: 'the agent never holds authority of its own.' },
-  { name: 'Recover', color: '#e0a020', line: 'design the undo before you need it.' },
-  { name: 'Prove',   color: '#2fa08c', line: 'evidence comes from the system, not the model.' },
-  { name: 'Operate', color: '#f2622e', line: 'keep it trustworthy over time.' },
-];
+// Pillars (names, colours, one-line rules) live in src/data/series.ts. Never numbered.
 ---
 
 <BaseLayout

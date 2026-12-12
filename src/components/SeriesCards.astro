@@ -1,13 +1,36 @@
 ---
 // Cards for the Trustworthy AI Agents series. Data lives in src/data/series.ts.
 // Each card carries its pillar colour as a small dot beside the label (no coloured borders).
-import { seriesPosts, ebookPath, pillarColors } from '@data/series';
+import { seriesPosts, ebookPath, pillarColors, pillars } from '@data/series';
 
-interface Props { showEbook?: boolean }
-const { showEbook = true } = Astro.props;
+// layout "entries" (home page, lab notebook): a notebook index, one row per post, the pillar
+// colour drawn across the row on hover and a small note card that follows the pointer.
+// "cards" (default): the card grid.
+interface Props { showEbook?: boolean; layout?: 'cards' | 'entries' }
+const { showEbook = true, layout = 'cards' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// The note card shows the pillar's one-line rule; the intro post reads "Start here".
+const ruleFor = (label: string) => {
+  const rule = pillars.find((p) => p.name === label)?.line;
+  return rule ? rule.charAt(0).toUpperCase() + rule.slice(1) : 'Start here.';
+};
 ---
 
+{layout === 'entries' && (
+  <ol class="lab-entries" role="list">
+    {seriesPosts.map((post) => (
+      <li style={`--pillar: ${pillarColors[post.label] ?? '#5b3a73'};`}>
+        <a href={post.url} target="_blank" rel="noopener noreferrer" class="lab-entry" data-peek-label={post.label} data-peek-line={ruleFor(post.label)}>
+          <span class="pillar-tag"><span class="pillar-dot" aria-hidden="true"></span>{post.label}</span>
+          <span class="lab-entry-title">{post.title}</span>
+          <span class="lab-entry-go">{post.publication} <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+    ))}
+  </ol>
+)}
+
+{layout === 'cards' && (
 <div class="series-grid">
   {seriesPosts.map((post) => (
     <article class="card series-card" style={`--pillar: ${pillarColors[post.label] ?? '#5b3a73'};`}>
@@ -40,3 +63,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </article>
   )}
 </div>
+)}
+
+{layout === 'entries' && showEbook && (
+  <a href={`${base}${ebookPath}`} class="lab-ebook">
+    <img src={`${base}/images/trustworthy-ai-agents-cover.webp`} alt="" width="800" height="1200" loading="lazy" />
+    <span class="lab-ebook-body">
+      <span class="t-label">Free ebook · all six posts in one place</span>
+      <span class="lab-ebook-title">Trustworthy AI Agents</span>
+      <span class="card-desc">Five pillars, one real agent, real code and runs.</span>
+      <span class="btn btn-primary btn-sm">Get it free <span aria-hidden="true">→</span></span>
+    </span>
+  </a>
+)}

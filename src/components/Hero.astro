@@ -3,7 +3,8 @@ import { credibility, positioning } from '@data/socials';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-// One highlight word per title (design system): the last word of the headline in brand-orange-ink.
+// One highlight word per title (design system): the last word of the headline in brand-orange-ink,
+// with a hand-drawn orange marker stroke under it (lab notebook).
 const words = positioning.headline.trim().split(' ');
 const lastWord = words.pop();
 const headlineStart = words.join(' ');
@@ -12,24 +13,12 @@ const headlineStart = words.join(' ');
 const credChips = credibility.text.split(' · ');
 ---
 
-<section class="hero">
-  <!-- The sunrise meadow painting, shown at full strength as the page's one picture -->
-  <div class="hero-art" aria-hidden="true">
-    <img
-      src={`${base}/images/brand/devis-lab-site-hero-plain.jpg`}
-      alt=""
-      width="1920"
-      height="640"
-      loading="eager"
-      fetchpriority="high"
-    />
-  </div>
-
-  <div class="container hero-grid">
+<section class="hero hero--notebook">
+  <div class="container hero-notebook">
     <div class="hero-card">
-      <span class="t-label">{positioning.role}</span>
+      <p class="hero-meta"><span>Devi's Lab notebook</span><span>{positioning.role}</span></p>
       <h1 class="hero-title">
-        {headlineStart} <span class="hl">{lastWord}</span>
+        {headlineStart} <span class="hl marker">{lastWord}<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 50 4, 120 4, 196 10" /></svg></span>
       </h1>
       <p class="hero-tagline">{positioning.intro}</p>
       <p class="hero-pull">{positioning.pullLine}</p>
@@ -51,17 +40,26 @@ const credChips = credibility.text.split(' · ');
 
       <div class="hero-cta">
         <a href={`${base}/ebook/`} class="btn btn-primary">Get the free ebook <span aria-hidden="true">→</span></a>
-        <a href="#series" class="btn btn-outline">Read the series</a>
+        <a href="#series" class="btn btn-outline">Read the lab entries</a>
       </div>
     </div>
 
-    <figure class="hero-photo">
-      <img
-        src={`${base}/images/profile.jpeg`}
-        alt="Devi Priya K"
-        width="800"
-        height="800"
-      />
+    <!-- The sunrise meadow painting, taped into the notebook like a print, with Devi's photo pinned on it -->
+    <figure class="hero-print">
+      <div class="print-frame">
+        <span class="print-tape" aria-hidden="true"></span>
+        <img
+          src={`${base}/images/brand/devis-lab-site-hero-plain.jpg`}
+          alt=""
+          width="1920"
+          height="640"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <img class="print-photo" src={`${base}/images/profile.jpeg`} alt="Devi Priya K" width="800" height="800" />
+      <span class="hand print-note print-note--a" aria-hidden="true">contain the model<svg viewBox="0 0 60 46"><path d="M4 2 C 10 26, 30 40, 54 42 M44 34 L54 42 L44 46" /></svg></span>
+      <span class="hand print-note print-note--b" aria-hidden="true">then prove it works<svg viewBox="0 0 56 40"><path d="M52 38 C 40 20, 22 6, 4 4 M14 2 L4 4 L10 12" /></svg></span>
     </figure>
   </div>
 </section>

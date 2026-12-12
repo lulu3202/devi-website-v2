@@ -67,6 +67,15 @@ export const pillarColors: Record<string, string> = {
   Operate: '#f2622e',
 };
 
+// The five pillars, in order, with their one-line rule (from the ebook). Never numbered.
+export const pillars = [
+  { name: 'Design',  color: pillarColors.Design,  line: 'decide what the agent can do before it runs.' },
+  { name: 'Control', color: pillarColors.Control, line: 'the agent never holds authority of its own.' },
+  { name: 'Recover', color: pillarColors.Recover, line: 'design the undo before you need it.' },
+  { name: 'Prove',   color: pillarColors.Prove,   line: 'evidence comes from the system, not the model.' },
+  { name: 'Operate', color: pillarColors.Operate, line: 'keep it trustworthy over time.' },
+];
+
 // The scorecard skill (Claude Code) that scores an agent against the five pillars.
 export const scorecard = {
   repoUrl: 'https://github.com/lulu3202/trustworthy-agent-scorecard',

@@ -27,6 +27,7 @@ import { scorecard } from '@data/series';
           <span class="score-bar-before" style={`width: ${(scorecard.before / scorecard.outOf) * 100}%`}></span>
           <span class="score-bar-after" style={`width: ${(scorecard.after / scorecard.outOf) * 100}%`}></span>
         </div>
+        <p class="hand score-note" aria-hidden="true">after one round of fixes!</p>
         <p class="tile-text">
           My own agent went from {scorecard.before}/{scorecard.outOf} to {scorecard.after}/{scorecard.outOf} after one round of fixes.
           Run <code>{scorecard.command}</code> in Claude Code to score yours against the five pillars.
@@ -55,12 +56,35 @@ import { scorecard } from '@data/series';
     <div class="container">
       <div class="section-header section-header--left">
         <span class="t-label">Start here</span>
-        <h2>The Trustworthy AI Agents series</h2>
-        <p>Six posts, one per pillar, each tested on the same open-source agent.</p>
+        <h2>Lab <em>entries</em></h2>
+        <p>The Trustworthy AI Agents series: six posts, one per pillar, each tested on the same open-source agent.</p>
       </div>
-      <SeriesCards />
+      <SeriesCards layout="entries" />
     </div>
   </section>
 
   <FollowStrip sayHello />
+
+  <!-- Lab entries: a small note card follows the pointer over each entry (mouse only; hidden on touch). -->
+  <div class="lab-peek" id="lab-peek" aria-hidden="true"><span class="lab-peek-label"></span><span class="lab-peek-line"></span></div>
+  <script is:inline>
+    (function () {
+      var peek = document.getElementById('lab-peek');
+      if (!peek || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      var label = peek.querySelector('.lab-peek-label'), line = peek.querySelector('.lab-peek-line');
+      document.querySelectorAll('.lab-entry').forEach(function (a) {
+        a.addEventListener('pointerenter', function () {
+          peek.style.setProperty('--pillar', getComputedStyle(a.parentNode).getPropertyValue('--pillar'));
+          label.textContent = a.dataset.peekLabel;
+          line.textContent = a.dataset.peekLine;
+          peek.classList.add('is-on');
+        });
+        a.addEventListener('pointerleave', function () { peek.classList.remove('is-on'); });
+      });
+      window.addEventListener('pointermove', function (e) {
+        peek.style.left = e.clientX + 'px';
+        peek.style.top = e.clientY + 'px';
+      }, { passive: true });
+    })();
+  </script>
 </BaseLayout>
