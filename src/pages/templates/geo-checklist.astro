@@ -18,10 +18,11 @@ const calcData = [
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GEO Optimization Checklist & Template | Devi's Lab</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F5F2EC;
+    /* Devi's Lab notebook: warm paper with a fine plum grid (matches the rest of the site) */
+    --bg: #FFF6EF;
     --surface: #FDFCF9;
     --ink: #1A1814;
     --ink-muted: #5C5648;
@@ -34,14 +35,18 @@ const calcData = [
     --score-mid: #D4882E;
     --score-high: #2E6B5C;
     --mono: 'DM Mono', monospace;
-    --sans: 'DM Sans', sans-serif;
-    --serif: 'DM Serif Display', serif;
+    --sans: 'Inter', sans-serif;
+    --serif: 'Instrument Serif', Georgia, serif;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(rgba(91, 58, 115, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(91, 58, 115, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
     color: var(--ink);
     font-family: var(--sans);
     font-size: 15px;
@@ -392,15 +397,10 @@ const calcData = [
     transition: all 0.15s;
     background: white;
   }
+  /* Checked: a hand-drawn orange tick in the box, like the rest of the site's lab notebook */
   .calc-checkbox.checked {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-  .calc-checkbox.checked::after {
-    content: '✓';
-    color: white;
-    font-size: 12px;
-    font-weight: 600;
+    border-color: var(--ink);
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F58A3D' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l5 5L20 5'/%3E%3C/svg%3E") center / 16px no-repeat;
   }
   .calc-item-text { flex: 1; }
   .calc-item-label {

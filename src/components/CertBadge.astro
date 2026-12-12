@@ -5,11 +5,13 @@ interface Props {
   url: string;
 }
 
+import LabCheck from './LabCheck.astro';
 const { name, issuer, url } = Astro.props;
 const isPlaceholder = url === '#';
 ---
 
 <div class="cert-badge">
+  <LabCheck />
   <p class="cert-issuer">{issuer}</p>
   <p class="cert-name">{name}</p>
   {isPlaceholder ? (

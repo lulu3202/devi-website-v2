@@ -27,6 +27,7 @@ function formatDate(date: Date) {
     <div class="container">
       <h1>Blog</h1>
       <p>Writing on trustworthy AI agents, agentic architecture and hands-on builds.</p>
+      <p class="hand page-note" aria-hidden="true">notes from the lab</p>
     </div>
   </div>
 
@@ -38,17 +39,17 @@ function formatDate(date: Date) {
       </div>
 
       {mediumPosts.length > 0 ? (
-        <div class="post-grid">
+        <ol class="lab-entries lab-entries--log" role="list">
           {mediumPosts.map((p) => (
-            <article class="card post-card">
-              <time class="t-label" datetime={p.date.toISOString()}>{formatDate(p.date)}</time>
-              <h3 class="card-title">
-                <a href={p.url} class="post-card-link">{p.title}</a>
-              </h3>
-              <span class="post-card-cta" aria-hidden="true">Read on Medium →</span>
-            </article>
+            <li>
+              <a href={p.url} class="lab-entry">
+                <time class="t-label" datetime={p.date.toISOString()}>{formatDate(p.date)}</time>
+                <span class="lab-entry-title">{p.title}</span>
+                <span class="lab-entry-go">Read on Medium <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
           ))}
-        </div>
+        </ol>
       ) : (
         <p>
           All my latest posts are on <a href={MEDIUM_PROFILE} class="link">Medium</a>.
@@ -67,17 +68,17 @@ function formatDate(date: Date) {
         <span class="t-label">Archive</span>
         <h2 style="margin-top: var(--space-2);">Older posts</h2>
       </div>
-      <div class="post-grid">
+      <ol class="lab-entries lab-entries--log" role="list">
         {sitePosts.map((post) => (
-          <article class="card post-card">
-            <time class="t-label" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-            <h3 class="card-title">
-              <a href={`${base}/blog/${post.slug}/`} class="post-card-link">{post.data.title}</a>
-            </h3>
-            <span class="post-card-cta" aria-hidden="true">Read post →</span>
-          </article>
+          <li>
+            <a href={`${base}/blog/${post.slug}/`} class="lab-entry">
+              <time class="t-label" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+              <span class="lab-entry-title">{post.data.title}</span>
+              <span class="lab-entry-go">Read post <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
@@ -85,19 +86,5 @@ function formatDate(date: Date) {
 </BaseLayout>
 
 <style>
-  .post-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
-  @media (min-width: 768px) { .post-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .post-grid { grid-template-columns: repeat(3, 1fr); } }
-
-  .post-card { position: relative; display: flex; flex-direction: column; gap: var(--space-3); }
-  .post-card .card-title { margin: 0; }
-  .post-card-link { color: var(--ink); }
-  /* Whole card is clickable */
-  .post-card-link::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-md); }
-  .post-card-link:focus-visible { outline: none; }
-  .post-card:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
-  .post-card-cta { margin-top: auto; font-size: var(--text-small); font-weight: 700; color: var(--brand-orange-ink); }
-  .post-card:hover .post-card-cta { text-decoration: underline; text-underline-offset: 3px; }
-
   .blog-more { margin: var(--space-5) 0 0; font-size: var(--text-small); }
 </style>

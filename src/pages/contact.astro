@@ -1,4 +1,5 @@
 ---
+import LabCheck from '@components/LabCheck.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SocialPills from '@components/SocialPills.astro';
 
@@ -18,18 +19,21 @@ const reasons = [
   <div class="page-header">
     <div class="container">
       <div class="about-intro contact-hero">
-        <img
-          src={`${base}/images/contact-photo.jpg`}
-          alt="Devi Priya K"
-          class="about-photo"
-          width="280"
-          height="340"
-          loading="eager"
-        />
+        <span class="print">
+          <img
+            src={`${base}/images/contact-photo.jpg`}
+            alt="Devi Priya K"
+            class="about-photo"
+            width="280"
+            height="340"
+            loading="eager"
+          />
+        </span>
         <div>
           <span class="t-label">Contact</span>
           <h1 style="margin-top: var(--space-2);">Let's build AI agents people can trust.</h1>
           <p>Always happy to meet curious people from anywhere in the world.</p>
+          <p class="hand contact-note-hand" aria-hidden="true">say hello!</p>
         </div>
       </div>
     </div>
@@ -40,14 +44,17 @@ const reasons = [
       <div class="section-header" style="text-align: left;">
         <h2>Reach out if you want to…</h2>
       </div>
-      <div class="grid-3">
+      <ul class="lab-checks lab-checks--grid" role="list" data-checks>
         {reasons.map((r) => (
-          <article class="card">
-            <h3 class="card-title">{r.title}</h3>
-            <p class="card-desc" style="margin: 0;">{r.desc}</p>
-          </article>
+          <li class="lab-check">
+            <LabCheck />
+            <div>
+              <h3 class="lab-check-title">{r.title}</h3>
+              <p class="lab-check-text">{r.desc}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <div class="contact-actions">
         <div class="contact-grid">

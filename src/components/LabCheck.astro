@@ -1,0 +1,13 @@
+---
+// Lab notebook check: a hand-drawn box with a tick. Put it in a list marked data-checks and the
+// tick draws in as each item scrolls into view (script in BaseLayout). Without JavaScript, or with
+// reduced motion, the ticks simply show. The tick takes its colour from --pillar (default orange).
+// Pass empty to show the box without a tick (something still to come).
+interface Props { empty?: boolean }
+const { empty = false } = Astro.props;
+---
+
+<svg class={`check-box${empty ? ' check-box--empty' : ''}`} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+  <path class="check-frame" d="M6 7 C 14 5, 26 5, 34 6 C 35 15, 35 25, 34 34 C 25 35, 15 35, 6 34 C 5 25, 5 15, 6 7 Z" />
+  {!empty && <path class="check-tick" d="M10 21 L 17 28 L 32 9" />}
+</svg>

@@ -3056,3 +3056,200 @@ h1 em, h2 em { font-style: italic; color: var(--brand-purple); }
 .lab-ebook-body { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
 .lab-ebook-title { font-size: clamp(24px, 2.4vw, 32px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
 @media (max-width: 520px) { .lab-ebook { grid-template-columns: 84px minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4); } .lab-ebook img { width: 84px; } }
+
+/* ===================================================================
+   25. LAB NOTEBOOK ACROSS THE SITE (design/lab-notebook)
+   Every page reads as a page of the same notebook: grid paper showing
+   through, page titles in the serif with a hand-drawn orange underline,
+   drawn checks (LabCheck.astro) that tick in on scroll, photos and covers
+   taped in as prints, and side notes as taped cards or sticky notes.
+   =================================================================== */
+
+/* ---- Drawn checks ---- */
+.check-box { width: 40px; height: 40px; flex-shrink: 0; overflow: visible; }
+.check-frame { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+.check-tick { fill: none; stroke: var(--pillar, var(--brand-orange)); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 48; stroke-dashoffset: 0; }
+.is-armed .check-tick { stroke-dashoffset: 48; transition: stroke-dashoffset 0.55s cubic-bezier(0.6, 0.1, 0.3, 1) 0.1s; }
+.is-armed > .is-checked .check-tick { stroke-dashoffset: 0; }
+.is-armed > :nth-child(2) .check-tick { transition-delay: 0.22s; }
+.is-armed > :nth-child(3) .check-tick { transition-delay: 0.34s; }
+.is-armed > :nth-child(4) .check-tick { transition-delay: 0.46s; }
+.is-armed > :nth-child(5) .check-tick { transition-delay: 0.58s; }
+.is-armed > :nth-child(6) .check-tick { transition-delay: 0.7s; }
+
+.lab-checks { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.lab-check { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-4); align-items: start; padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+.lab-check .check-box { margin-top: -4px; }
+.lab-check-title { display: block; margin: 0; font-size: clamp(19px, 1.7vw, 23px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink); }
+.lab-check-text { display: block; margin: 4px 0 0; max-width: 60ch; font-size: var(--text-small); line-height: 1.55; color: var(--ink-muted); }
+@media (min-width: 900px) {
+  .lab-checks--grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
+}
+/* Pillars: name in its colour, then the rule */
+.lab-checks--pillars .lab-check { grid-template-columns: 40px minmax(0, 150px) minmax(0, 1fr); align-items: center; }
+.lab-checks--pillars .lab-check .check-box { margin-top: 0; }
+.lab-checks--pillars .lab-check-title { font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; letter-spacing: -0.03em; color: var(--pillar); }
+.lab-checks--pillars .lab-check-text { margin: 0; font-size: var(--text-body, 17px); color: var(--ink); }
+@media (max-width: 640px) {
+  .lab-checks--pillars .lab-check { grid-template-columns: 40px minmax(0, 1fr); row-gap: 2px; }
+  .lab-checks--pillars .lab-check-text { grid-column: 2; color: var(--ink-muted); }
+}
+/* Compact: small boxes inside a tile */
+.lab-checks--compact { border-top: 0; display: grid; gap: var(--space-3); }
+.lab-checks--compact .lab-check { grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-3); align-items: center; padding: 0; border: 0; }
+.lab-checks--compact .check-box { width: 28px; height: 28px; margin: 0; }
+.lab-checks--compact .check-frame { stroke-width: 2.6; }
+.lab-checks--compact .check-tick { stroke-width: 5.5; }
+.lab-checks--compact .lab-check-text { margin: 0; font-size: var(--text-small); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .check-tick { transition: none !important; } }
+
+/* ---- Page headers: a fresh notebook page ---- */
+.page-header {
+  background: transparent !important;
+  border-top: 0 !important;
+  border-bottom: 2px solid var(--ink) !important;
+  padding: clamp(40px, 7vh, 88px) 0 clamp(28px, 5vh, 56px);
+}
+.page-header::before, .page-header::after { display: none; }
+.page-header .container { position: relative; }
+.page-header .t-label { color: var(--brand-purple); }
+.page-header h1 { font-size: clamp(44px, 6vw, 84px); line-height: 0.98; letter-spacing: -0.02em; max-width: 18ch; }
+.page-header h1::after,
+.post-hero-gradient-title::after,
+.post-title::after {
+  content: '';
+  display: block;
+  width: clamp(120px, 14vw, 180px);
+  height: 16px;
+  margin-top: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 16' preserveAspectRatio='none'%3E%3Cpath d='M3 10 C 22 3, 36 15, 55 9 S 90 3, 108 9 S 140 14, 157 6' fill='none' stroke='%23F58A3D' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") left center / 100% 100% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-header h1::after,
+  .post-hero-gradient-title::after,
+  .post-title::after { clip-path: inset(0 100% 0 0); animation: draw-underline 0.9s 0.35s cubic-bezier(0.6, 0.1, 0.3, 1) forwards; }
+}
+@keyframes draw-underline { to { clip-path: inset(0 0 0 0); } }
+
+/* A short hand-written note in the page's margin */
+.page-note { position: absolute; right: 0; top: 4px; margin: 0; max-width: 14ch; text-align: right; font-size: clamp(22px, 2vw, 28px); transform: rotate(4deg); }
+@media (max-width: 899px) { .page-note { position: static; max-width: none; text-align: left; margin-top: var(--space-3); transform: rotate(-2deg); transform-origin: left; } }
+
+/* ---- Bands and footer: the next page of the notebook ---- */
+.band, .band-plain {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-top: 2px dashed rgba(91, 58, 115, 0.22) !important;
+  border-bottom: 0 !important;
+}
+.footer {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-top: 2px solid var(--ink) !important;
+  border-bottom: 0 !important;
+}
+
+/* ---- Prints: photos and covers taped in ---- */
+.print {
+  --tilt: -2deg;
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  background: #fff;
+  padding: 10px 10px 28px;
+  border: 1px solid var(--line);
+  transform: rotate(var(--tilt));
+  transition: transform var(--transition);
+}
+.print::before,
+.note-card::before,
+.sticky-note::before,
+.prose blockquote::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 88px;
+  height: 24px;
+  transform: translateX(-50%) rotate(3deg);
+  background: rgba(245, 138, 61, 0.35);
+  border-left: 1px dashed rgba(194, 65, 12, 0.3);
+  border-right: 1px dashed rgba(194, 65, 12, 0.3);
+  z-index: 1;
+  pointer-events: none;
+}
+.print img { display: block; max-width: 100%; height: auto; margin: 0; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+a.print:hover, .print--lift:hover { transform: rotate(calc(var(--tilt) / 2)) translateY(-3px); }
+.print--right { --tilt: 2deg; }
+.print .about-photo { margin: 0; }
+
+/* ---- Taped cards and sticky notes ---- */
+.note-card { position: relative; background: #fff !important; border: 1px solid var(--line) !important; border-radius: 6px !important; box-shadow: none !important; }
+.note-card::before { left: 28px; transform: rotate(-5deg); width: 72px; }
+.sticky-note,
+.prose blockquote {
+  position: relative;
+  background: #FFF2D6 !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  transform: rotate(-0.6deg);
+}
+.prose blockquote { margin: var(--space-6) 0; padding: var(--space-5) var(--space-5) var(--space-4) !important; }
+.prose blockquote p { color: var(--ink); }
+
+/* ---- Cards: white notebook cards that lift a little ---- */
+.card, .blog-card, .project-card, .template-card, .resource-card, .cert-badge, .buy-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.cert-badge { position: relative; padding-right: 64px !important; }
+.cert-badge .check-box { position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; }
+
+/* ---- Lab entries used as a log (blog, related posts) ---- */
+.lab-entries--log li { --pillar: var(--brand-orange); }
+.lab-entries--log .lab-entry { grid-template-columns: 180px minmax(0, 1fr) auto; }
+.lab-entries--log .t-label { color: var(--ink-muted); }
+.lab-entry-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lab-entry-desc { font-size: var(--text-small); line-height: 1.5; color: var(--ink-muted); max-width: 64ch; }
+@media (max-width: 700px) { .lab-entries--log .lab-entry { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Career timeline: dashed pencil line, drawn boxes, the current role ticked ---- */
+.timeline::before { width: 0; background: none; border-left: 2px dashed rgba(91, 58, 115, 0.3); }
+.timeline-dot { border-radius: 3px; border: 2px solid var(--ink); background: #fff; transform: rotate(-4deg); }
+.timeline-item.current .timeline-dot {
+  border-color: var(--ink);
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F58A3D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l5 5L20 5'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.timeline-role { font-size: 1.1rem; letter-spacing: -0.01em; }
+
+/* ---- Blog posts as notebook entries ---- */
+.post-hero-gradient { background: transparent !important; border-top: 0 !important; border-bottom: 2px solid var(--ink) !important; }
+.post-hero-gradient-title { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.02em; line-height: 1; color: var(--ink) !important; }
+.post-hero-gradient-desc { color: var(--ink-muted) !important; }
+.post-hero-tag { background: #fff !important; color: var(--brand-purple) !important; border: 1px solid var(--line) !important; }
+.post-hero-image img { background: #fff; padding: 10px; border: 1px solid var(--line); border-radius: 2px !important; transform: rotate(-0.5deg); }
+.post-title { font-size: clamp(38px, 5vw, 64px); letter-spacing: -0.02em; }
+.post-meta { text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px !important; font-weight: 600; color: var(--brand-purple) !important; }
+.post-toc, .post-author { position: relative; background: #fff !important; border: 1px solid var(--line) !important; border-radius: 6px !important; box-shadow: none !important; }
+.post-toc { padding: var(--space-4) !important; }
+.post-author { padding: var(--space-5) !important; margin-top: var(--space-6); }
+.toc-label { font-family: var(--font-hand); font-size: 26px !important; font-weight: 600; text-transform: none !important; letter-spacing: 0 !important; color: var(--brand-orange-ink) !important; }
+.post-author-img { border: 4px solid #fff; outline: 1px solid var(--line); transform: rotate(-4deg); }
+.prose ul { list-style: none; padding-left: 0; }
+.prose ul > li { position: relative; padding-left: 30px; }
+.prose ul > li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.35em;
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F58A3D' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l5 5L20 5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.prose ol > li::marker { font-family: var(--font-serif); color: var(--brand-purple); font-size: 1.15em; }
+
+/* ---- Call-to-action box (YouTube): a taped card, not a coloured block ---- */
+.cta-section { position: relative; background: #fff !important; border: 1px solid var(--line) !important; border-radius: 6px !important; }
+.cta-section h2 { font-family: var(--font-serif); font-weight: 400; }
+.contact-note-hand { margin: var(--space-3) 0 0; font-size: clamp(24px, 2.2vw, 30px); transform: rotate(-3deg); transform-origin: left; }
+@media (max-width: 767px) { .contact-note-hand { transform-origin: center; } }

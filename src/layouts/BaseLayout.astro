@@ -75,5 +75,23 @@ const ogImageURL = /^https?:\/\//.test(ogImage)
       <slot />
     </main>
     <Footer />
+    <!-- Lab notebook checks: in any list marked data-checks, each tick draws in as its item scrolls
+         into view. Without JavaScript, or with reduced motion, the ticks simply show. -->
+    <script is:inline>
+      (function () {
+        var lists = document.querySelectorAll('[data-checks]');
+        if (!lists.length || !('IntersectionObserver' in window)) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-checked'); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -10% 0px' });
+        lists.forEach(function (list) {
+          list.classList.add('is-armed');
+          Array.prototype.forEach.call(list.children, function (item) { io.observe(item); });
+        });
+      })();
+    </script>
   </body>
 </html>

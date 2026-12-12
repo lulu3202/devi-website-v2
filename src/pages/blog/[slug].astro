@@ -160,25 +160,24 @@ const canonicalUrl = post.data.canonicalUrl ?? `https://devislabai.com/blog/${po
   {related.length > 0 && (
     <section class="section band">
       <div class="container">
-        <div class="section-header">
-          <h2>Related Posts</h2>
+        <div class="section-header section-header--left">
+          <span class="t-label">From the same notebook</span>
+          <h2>Related <em>posts</em></h2>
         </div>
-        <div class="blog-listing blog-listing--related">
+        <ol class="lab-entries lab-entries--log" role="list">
           {related.map((p) => (
-            <article class="blog-card blog-card--sm">
-              <div class="blog-card-body">
-                <div class="blog-card-meta">
-                  <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
-                </div>
-                <h3 class="blog-card-title blog-card-title--sm">
-                  <a href={`${base}/blog/${p.slug}/`}>{p.data.title}</a>
-                </h3>
-                <p class="blog-card-desc">{p.data.description}</p>
-                <a href={`${base}/blog/${p.slug}/`} class="blog-read-link">Read post →</a>
-              </div>
-            </article>
+            <li>
+              <a href={`${base}/blog/${p.slug}/`} class="lab-entry">
+                <time class="t-label" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+                <span class="lab-entry-main">
+                  <span class="lab-entry-title">{p.data.title}</span>
+                  <span class="lab-entry-desc">{p.data.description}</span>
+                </span>
+                <span class="lab-entry-go">Read post <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )}

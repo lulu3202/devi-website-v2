@@ -32,14 +32,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </p>
       </div>
 
-      <img
-        class="ebook-cover-img"
-        src="/images/trustworthy-ai-agents-cover.webp"
-        alt="Trustworthy AI Agents by Devi Priya K, free ebook cover"
-        width="800"
-        height="1200"
-        loading="eager"
-      />
+      <span class="print ebook-cover-print">
+        <img
+          class="ebook-cover-img"
+          src="/images/trustworthy-ai-agents-cover.webp"
+          alt="Trustworthy AI Agents by Devi Priya K, free ebook cover"
+          width="800"
+          height="1200"
+          loading="eager"
+        />
+      </span>
     </div>
   </section>
 
@@ -49,7 +51,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h2>Go deeper</h2>
         <p>Read the series on Medium:</p>
       </div>
-      <SeriesCards showEbook={false} />
+      <SeriesCards layout="entries" showEbook={false} />
       <div class="ebook-more">
         <a href={socials.youtube.href} target="_blank" rel="noopener noreferrer" class="btn btn-outline">YouTube channel</a>
         <a href={codeRepoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">Code on GitHub</a>
@@ -62,8 +64,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <style>
   /* Matches the /ebook/ hero (those styles are scoped to that page). */
   .ebook-hero {
-    padding: var(--space-5) 0;
-    border-bottom: 1px solid var(--line);
+    padding: var(--space-6) 0;
+    border-bottom: 2px solid var(--ink);
   }
   .ebook-hero-inner {
     display: grid;
@@ -71,17 +73,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     gap: var(--space-4);
     align-items: center;
   }
-  .ebook-hero-text h1 { margin: var(--space-2) 0 var(--space-3); }
+  .ebook-hero-text h1 { margin: var(--space-2) 0 var(--space-3); font-size: clamp(44px, 6vw, 80px); line-height: 0.98; letter-spacing: -0.02em; }
+  .ebook-cover-print { justify-self: start; max-width: 240px; margin-top: var(--space-4); }
   .ebook-intro { max-width: 60ch; margin: 0; }
-  .ebook-cover-img {
-    display: block;
-    width: 100%;
-    max-width: 220px;
-    height: auto;
-    margin: 0;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--band-line);
-  }
+  .ebook-cover-img { display: block; width: 100%; height: auto; margin: 0; }
   .ebook-download { margin-top: var(--space-4); }
   .ebook-code { margin: var(--space-4) 0 0; overflow-wrap: anywhere; }
   .ebook-more { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
@@ -90,6 +85,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   @media (min-width: 900px) {
     .ebook-hero-inner { grid-template-columns: minmax(0, 560px) 320px; column-gap: var(--space-7); }
-    .ebook-cover-img { max-width: 320px; }
+    .ebook-cover-print { max-width: 300px; justify-self: center; margin-top: 0; }
   }
 </style>

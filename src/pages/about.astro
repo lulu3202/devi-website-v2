@@ -18,6 +18,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <span class="t-label">{positioning.role}</span>
       <h1 style="margin-top: var(--space-2);">About me</h1>
       <p>{positioning.headline}</p>
+      <p class="hand page-note" aria-hidden="true">hi, I'm Devi!</p>
     </div>
   </div>
 
@@ -27,14 +28,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <!-- Bio -->
       <div class="about-intro">
         <div>
-          <img
-            src={`${base}/images/about_photo.jpg`}
-            alt="Devi Priya K"
-            class="about-photo"
-            width="280"
-            height="340"
-            loading="lazy"
-          />
+          <span class="print">
+            <img
+              src={`${base}/images/about_photo.jpg`}
+              alt="Devi Priya K"
+              class="about-photo"
+              width="280"
+              height="340"
+              loading="lazy"
+            />
+          </span>
         </div>
         <div class="about-bio">
           <h2>A little about me.</h2>
@@ -83,7 +86,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h2>Certifications</h2>
         <p>10+ cloud and AI certifications across AWS, Azure, GCP, Databricks, and Salesforce.</p>
       </div>
-      <div class="grid-3">
+      <div class="grid-3" data-checks>
         {certifications.map((cert) => (
           <CertBadge name={cert.name} issuer={cert.issuer} url={cert.url} />
         ))}

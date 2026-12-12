@@ -1,4 +1,5 @@
 ---
+import LabCheck from '@components/LabCheck.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Hero from '@components/Hero.astro';
 import SeriesCards from '@components/SeriesCards.astro';
@@ -37,10 +38,14 @@ import { scorecard } from '@data/series';
 
       <article class="tile tile-learn">
         <span class="t-label">What you'll find here</span>
-        <ul class="tick-list" role="list">
-          <li>Real agentic AI builds, architecture decisions included</li>
-          <li>Honest breakdowns of what worked and what didn't</li>
-          <li>A free ebook and open-source code for every post</li>
+        <ul class="lab-checks lab-checks--compact" role="list" data-checks>
+          {[
+            'Real agentic AI builds, architecture decisions included',
+            "Honest breakdowns of what worked and what didn't",
+            'A free ebook and open-source code for every post',
+          ].map((item) => (
+            <li class="lab-check"><LabCheck /><span class="lab-check-text">{item}</span></li>
+          ))}
         </ul>
       </article>
 

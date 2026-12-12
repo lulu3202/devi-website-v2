@@ -1,4 +1,5 @@
 ---
+import LabCheck from '@components/LabCheck.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SeriesCards from '@components/SeriesCards.astro';
 import FollowStrip from '@components/FollowStrip.astro';
@@ -41,14 +42,17 @@ const facts = ['Free PDF', 'No sign-up', '87 pages', 'Five pillars, one per chap
       </div>
 
       <div class="ebook-cover-stage">
-        <img
-          class="ebook-cover-img"
-          src="/images/trustworthy-ai-agents-cover.webp"
-          alt="Trustworthy AI Agents by Devi Priya K, free ebook cover"
-          width="800"
-          height="1200"
-          loading="eager"
-        />
+        <span class="print print--lift">
+          <img
+            class="ebook-cover-img"
+            src="/images/trustworthy-ai-agents-cover.webp"
+            alt="Trustworthy AI Agents by Devi Priya K, free ebook cover"
+            width="800"
+            height="1200"
+            loading="eager"
+          />
+        </span>
+        <span class="hand ebook-cover-note" aria-hidden="true">free, no sign-up</span>
       </div>
     </div>
   </section>
@@ -57,14 +61,15 @@ const facts = ['Free PDF', 'No sign-up', '87 pages', 'Five pillars, one per chap
     <div class="container">
       <div class="section-header section-header--left">
         <span class="t-label">Inside the book</span>
-        <h2>The five pillars</h2>
+        <h2>The five pillars, <em>checked</em></h2>
         <p>For builders, architects and leaders shipping AI agents.</p>
       </div>
-      <ul class="pillar-grid" role="list">
+      <ul class="lab-checks lab-checks--pillars" role="list" data-checks>
         {pillars.map((p) => (
-          <li class="pillar-tile" style={`--pillar: ${p.color};`}>
-            <span class="pillar-tag"><span class="pillar-dot" aria-hidden="true"></span>{p.name}</span>
-            <p>{p.line.charAt(0).toUpperCase() + p.line.slice(1)}</p>
+          <li class="lab-check" style={`--pillar: ${p.color};`}>
+            <LabCheck />
+            <span class="lab-check-title">{p.name}</span>
+            <span class="lab-check-text">{p.line.charAt(0).toUpperCase() + p.line.slice(1)}</span>
           </li>
         ))}
       </ul>
@@ -103,7 +108,7 @@ const facts = ['Free PDF', 'No sign-up', '87 pages', 'Five pillars, one per chap
         <span class="t-label">The series</span>
         <h2>Read the series so far</h2>
       </div>
-      <SeriesCards showEbook={false} />
+      <SeriesCards layout="entries" showEbook={false} />
 
       <div class="ebook-code">
         <div>
@@ -126,9 +131,10 @@ const facts = ['Free PDF', 'No sign-up', '87 pages', 'Five pillars, one per chap
 </BaseLayout>
 
 <style>
-  .ebook-hero { padding: var(--space-6) 0 var(--space-7); background: var(--ground-warm); border-bottom: 1px solid var(--line); }
+  .ebook-hero { padding: var(--space-6) 0 var(--space-7); background: transparent; border-bottom: 2px solid var(--ink); }
   .ebook-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: center; }
-  .ebook-hero-text h1 { margin: var(--space-2) 0 var(--space-3); font-size: clamp(40px, 6vw, 64px); line-height: 1.02; letter-spacing: -0.03em; }
+  .ebook-hero-text h1 { margin: var(--space-2) 0 var(--space-3); font-size: clamp(44px, 6.4vw, 84px); line-height: 0.98; letter-spacing: -0.02em; }
+  .ebook-hero-text h1 .hl { font-style: italic; color: var(--brand-purple); }
   .ebook-promise { font-size: clamp(20px, 2.2vw, 24px); font-weight: 700; line-height: 1.3; color: var(--ink); margin: 0 0 var(--space-3); letter-spacing: -0.01em; }
   .ebook-intro { max-width: 52ch; margin: 0 0 var(--space-4); }
   .ebook-author { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-small); color: var(--ink-muted); margin: 0 0 var(--space-4); }
@@ -136,25 +142,20 @@ const facts = ['Free PDF', 'No sign-up', '87 pages', 'Five pillars, one per chap
   .ebook-author strong { color: var(--ink); }
   .ebook-hero-text .cred-chips { margin-bottom: var(--space-5); }
 
-  /* The cover sits on a crop of the sunrise painting */
+  /* The cover is taped into the notebook like a print, with a hand-written note beside it */
   .ebook-cover-stage {
     position: relative;
-    border-radius: var(--radius-lg);
-    padding: clamp(24px, 5vw, 56px);
-    background: url('/images/brand/devis-lab-site-hero-plain.jpg') 70% 40% / cover no-repeat;
+    padding: var(--space-5) 0 var(--space-6);
     display: grid;
     place-items: center;
     max-width: 480px;
     width: 100%;
     justify-self: center;
   }
-  .ebook-cover-img { width: 100%; max-width: 300px; height: auto; border-radius: 10px; border: 1px solid rgba(38, 38, 38, 0.12); transform: rotate(-2deg); transition: transform 300ms ease; }
-  .ebook-cover-stage:hover .ebook-cover-img { transform: rotate(0deg) translateY(-4px); }
+  .ebook-cover-stage .print { width: min(300px, 78%); }
+  .ebook-cover-img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; object-position: top; }
+  .ebook-cover-note { position: absolute; right: 0; bottom: 4px; font-size: clamp(22px, 2vw, 27px); transform: rotate(-4deg); white-space: nowrap; }
 
-  .pillar-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-  .pillar-tile { background: color-mix(in srgb, var(--pillar) 9%, var(--ground)); border: 1px solid color-mix(in srgb, var(--pillar) 22%, var(--ground)); border-radius: var(--radius-md); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
-  .pillar-tile .pillar-tag { font-size: var(--text-small); }
-  .pillar-tile p { margin: 0; font-size: var(--text-small); line-height: 1.5; color: var(--ink); }
 
   .ebook-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .ebook-form h2 { margin: var(--space-2) 0 var(--space-2); font-size: var(--text-h3); }

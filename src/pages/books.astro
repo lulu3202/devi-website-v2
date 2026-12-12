@@ -43,7 +43,7 @@ const books = [
       <div class="grid-2 book-grid">
         {books.map((b) => (
           <article class="card book-card">
-            <a href={b.href} class="book-card-cover" tabindex="-1" aria-hidden="true">
+            <a href={b.href} class="book-card-cover print" tabindex="-1" aria-hidden="true">
               <img src={`${base}/${b.cover}`} alt="" width="200" height="300" loading="eager" />
             </a>
             <div class="book-card-body">
