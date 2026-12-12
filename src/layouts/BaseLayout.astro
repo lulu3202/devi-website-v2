@@ -62,10 +62,20 @@ const ogImageURL = /^https?:\/\//.test(ogImage)
          Fredoka stays inside the ebook's own art (cover and pillar panels), not on the site. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Loaded without holding up the page: the paper, grid and layout come from the site's
+         own stylesheet and paint straight away; the fonts swap in as soon as Google sends them. -->
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&display=swap"
+      />
+    </noscript>
 
     <title>{title}</title>
   </head>

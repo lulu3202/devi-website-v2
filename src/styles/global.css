@@ -2627,6 +2627,7 @@ html, body { background: var(--page); }
   .contact-hero { text-align: center; } .contact-hero p { margin: 0 auto; }
   /* the print hugs the photo instead of stretching across the column */
   .about-intro > .print { justify-self: center; }
+  .about-intro > div > .print:only-child { display: block; width: fit-content; margin-inline: auto; }
   /* centred title, centred squiggle */
   .contact-hero h1 { margin-inline: auto; }
   .page-header .contact-hero h1::after { margin-inline: auto; }

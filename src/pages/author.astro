@@ -243,8 +243,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   /* Buy cards */
   .buy-cards {
     display: grid;
-    /* one card per row on a phone, then as many as fit */
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    /* one card per row on a phone */
+    grid-template-columns: 1fr;
     gap: 1rem;
     scroll-margin-top: calc(var(--nav-height) + 1.5rem);
   }
@@ -260,8 +260,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     border: 1px solid var(--color-border);
     border-radius: 6px;
     padding: 1.75rem 1rem 1.5rem;
-    /* lets the button text size itself to the card (cqi below) */
-    container-type: inline-size;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
@@ -303,8 +301,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     margin-top: auto;
     padding: 0.65rem 0.5rem;
     border-radius: var(--radius-sm);
-    /* one line in every card width: shrinks a little in narrow cards */
-    font-size: min(0.88rem, 7cqi);
+    font-size: 0.88rem;
     white-space: nowrap;
     font-weight: 700;
     color: #fff;
@@ -439,6 +436,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       margin: 0;
     }
 
+    /* the text column takes all the room beside the cover, so the buy cards get it too */
+    .author-hero-text {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .buy-cards {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
     .author-hook {
       max-width: 520px;
     }
@@ -459,7 +466,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     }
   }
 
-  @media (min-width: 1100px) {
+  @media (min-width: 1200px) {
     .buy-cards {
       grid-template-columns: repeat(3, 1fr);
     }
