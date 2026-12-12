@@ -16,9 +16,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <div class="page-header">
     <div class="container">
       <span class="t-label">{positioning.role}</span>
-      <h1 style="margin-top: var(--space-2);">About me</h1>
+      <div class="page-title">
+        <h1 style="margin-top: var(--space-2);">About me</h1>
+        <p class="hand page-note" aria-hidden="true">hi, I'm Devi!</p>
+      </div>
       <p>{positioning.headline}</p>
-      <p class="hand page-note" aria-hidden="true">hi, I'm Devi!</p>
     </div>
   </div>
 

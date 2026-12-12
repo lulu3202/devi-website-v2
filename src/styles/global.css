@@ -3069,8 +3069,9 @@ h1 em, h2 em { font-style: italic; color: var(--brand-purple); }
 .check-box { width: 40px; height: 40px; flex-shrink: 0; overflow: visible; }
 .check-frame { fill: #fff; stroke: var(--ink); stroke-width: 2; }
 .check-tick { fill: none; stroke: var(--pillar, var(--brand-orange)); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 48; stroke-dashoffset: 0; }
-.is-armed .check-tick { stroke-dashoffset: 48; transition: stroke-dashoffset 0.55s cubic-bezier(0.6, 0.1, 0.3, 1) 0.1s; }
-.is-armed > .is-checked .check-tick { stroke-dashoffset: 0; }
+/* opacity hides the round line-cap dot that a fully offset dash still paints */
+.is-armed .check-tick { stroke-dashoffset: 48; opacity: 0; transition: stroke-dashoffset 0.55s cubic-bezier(0.6, 0.1, 0.3, 1) 0.1s, opacity 0s linear 0.1s; }
+.is-armed > .is-checked .check-tick { stroke-dashoffset: 0; opacity: 1; }
 .is-armed > :nth-child(2) .check-tick { transition-delay: 0.22s; }
 .is-armed > :nth-child(3) .check-tick { transition-delay: 0.34s; }
 .is-armed > :nth-child(4) .check-tick { transition-delay: 0.46s; }
@@ -3131,9 +3132,37 @@ h1 em, h2 em { font-style: italic; color: var(--brand-purple); }
 }
 @keyframes draw-underline { to { clip-path: inset(0 0 0 0); } }
 
-/* A short hand-written note in the page's margin */
-.page-note { position: absolute; right: 0; top: 4px; margin: 0; max-width: 14ch; text-align: right; font-size: clamp(22px, 2vw, 28px); transform: rotate(4deg); }
-@media (max-width: 899px) { .page-note { position: static; max-width: none; text-align: left; margin-top: var(--space-3); transform: rotate(-2deg); transform-origin: left; } }
+/* A short hand-written note scribbled beside the page title.
+   `.page-header .page-note` outranks `.page-header p`, which had been
+   shrinking the note to body size and turning it grey-black. */
+.page-title { position: relative; display: inline-block; vertical-align: top; max-width: 100%; }
+.page-header .page-note {
+  position: absolute;
+  left: 100%;
+  top: 0.35em;
+  margin: 0 0 0 clamp(16px, 2vw, 28px);
+  white-space: nowrap;
+  max-width: none;
+  font-size: clamp(30px, 3vw, 42px);
+  color: var(--brand-orange-ink);
+  transform: rotate(-6deg);
+  transform-origin: left bottom;
+}
+.page-header .page-note::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  bottom: 0.1em;
+  width: 0.9em;
+  height: 0.6em;
+  margin-right: 0.15em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M34 4 C 24 4, 12 8, 5 19 M5 19 L 4 10 M5 19 L 13 16' fill='none' stroke='%23C2410C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (max-width: 899px) {
+  .page-title { display: block; }
+  .page-header .page-note { position: static; display: inline-block; margin: 0 0 var(--space-3); font-size: clamp(26px, 6vw, 32px); transform: rotate(-3deg); transform-origin: left; }
+  .page-header .page-note::before { display: none; }
+}
 
 /* ---- Bands and footer: the next page of the notebook ---- */
 .band, .band-plain {
@@ -3251,5 +3280,5 @@ a.print:hover, .print--lift:hover { transform: rotate(calc(var(--tilt) / 2)) tra
 /* ---- Call-to-action box (YouTube): a taped card, not a coloured block ---- */
 .cta-section { position: relative; background: #fff !important; border: 1px solid var(--line) !important; border-radius: 6px !important; }
 .cta-section h2 { font-family: var(--font-serif); font-weight: 400; }
-.contact-note-hand { margin: var(--space-3) 0 0; font-size: clamp(24px, 2.2vw, 30px); transform: rotate(-3deg); transform-origin: left; }
+.page-header .contact-note-hand { margin: var(--space-3) 0 0; font-size: clamp(30px, 3vw, 40px); color: var(--brand-orange-ink); transform: rotate(-4deg); transform-origin: left; }
 @media (max-width: 767px) { .contact-note-hand { transform-origin: center; } }
