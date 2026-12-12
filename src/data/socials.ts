@@ -19,7 +19,7 @@ export const linkRow: Social[] = [socials.x, socials.youtube, socials.linkedin, 
 export const followLinks: Social[] = [socials.x, socials.youtube];
 
 export const credibility = {
-  text: 'Claude Certified Architect – Professional · Ex-Microsoft, Deloitte · M.S., UT Dallas',
+  text: 'Claude Certified Architect – Professional · Ex-Microsoft · Ex-Deloitte · M.S., UT Dallas',
   href: 'https://www.credly.com/users/devi-priya-karuppiah.40c60887',
 };
 

@@ -3282,3 +3282,6 @@ a.print:hover, .print--lift:hover { transform: rotate(calc(var(--tilt) / 2)) tra
 .cta-section h2 { font-family: var(--font-serif); font-weight: 400; }
 .page-header .contact-note-hand { margin: var(--space-3) 0 0; font-size: clamp(30px, 3vw, 40px); color: var(--brand-orange-ink); transform: rotate(-4deg); transform-origin: left; }
 @media (max-width: 767px) { .contact-note-hand { transform-origin: center; } }
+
+/* Credential chips on About, same chips as the home hero */
+.about-bio .cred-chips { margin: var(--space-4) 0 var(--space-5); }

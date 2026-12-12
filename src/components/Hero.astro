@@ -1,5 +1,6 @@
 ---
-import { credibility, positioning } from '@data/socials';
+import { positioning } from '@data/socials';
+import CredChips from '@components/CredChips.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -9,8 +10,6 @@ const words = positioning.headline.trim().split(' ');
 const lastWord = words.pop();
 const headlineStart = words.join(' ');
 
-// Credentials as chips. The first chip (the Claude certification) links to Credly.
-const credChips = credibility.text.split(' · ');
 ---
 
 <section class="hero hero--notebook">
@@ -23,20 +22,7 @@ const credChips = credibility.text.split(' · ');
       <p class="hero-tagline">{positioning.intro}</p>
       <p class="hero-pull">{positioning.pullLine}</p>
 
-      <ul class="cred-chips" role="list">
-        {credChips.map((chip, i) => (
-          <li>
-            {i === 0 ? (
-              <a href={credibility.href} target="_blank" rel="noopener noreferrer" class="chip chip-verified">
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.2 1.6 2.7-.1.8 2.6 2.2 1.6-.9 2.6.9 2.6-2.2 1.6-.8 2.6-2.7-.1L10 18.5l-2.2-1.6-2.7.1-.8-2.6-2.2-1.6.9-2.6-.9-2.6 2.2-1.6.8-2.6 2.7.1z" fill="currentColor"/><path d="M6.5 10.2l2.3 2.3 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                {chip}
-              </a>
-            ) : (
-              <span class="chip">{chip}</span>
-            )}
-          </li>
-        ))}
-      </ul>
+      <CredChips />
 
       <div class="hero-cta">
         <a href={`${base}/ebook/`} class="btn btn-primary">Get the free ebook <span aria-hidden="true">→</span></a>

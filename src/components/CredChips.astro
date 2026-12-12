@@ -1,0 +1,22 @@
+---
+// Credentials as chips (home hero and About). The first chip, the Claude
+// certification, links to Credly. Edit the list in credibility.text.
+import { credibility } from '@data/socials';
+
+const credChips = credibility.text.split(' · ');
+---
+
+<ul class="cred-chips" role="list">
+  {credChips.map((chip, i) => (
+    <li>
+      {i === 0 ? (
+        <a href={credibility.href} target="_blank" rel="noopener noreferrer" class="chip chip-verified">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.2 1.6 2.7-.1.8 2.6 2.2 1.6-.9 2.6.9 2.6-2.2 1.6-.8 2.6-2.7-.1L10 18.5l-2.2-1.6-2.7.1-.8-2.6-2.2-1.6.9-2.6-.9-2.6 2.2-1.6.8-2.6 2.7.1z" fill="currentColor"/><path d="M6.5 10.2l2.3 2.3 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {chip}
+        </a>
+      ) : (
+        <span class="chip">{chip}</span>
+      )}
+    </li>
+  ))}
+</ul>

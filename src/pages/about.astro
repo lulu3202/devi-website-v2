@@ -4,7 +4,8 @@ import TimelineItem from '@components/TimelineItem.astro';
 import CertBadge from '@components/CertBadge.astro';
 import { timeline } from '@data/timeline';
 import { certifications } from '@data/certifications';
-import { positioning, credibility } from '@data/socials';
+import { positioning } from '@data/socials';
+import CredChips from '@components/CredChips.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -45,9 +46,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <h2>A little about me.</h2>
           <p>{positioning.intro}</p>
           <p class="hero-pull"><span class="pull-mark">{positioning.pullLine}</span></p>
-          <p class="hero-cred">
-            <a href={credibility.href} target="_blank" rel="noopener noreferrer" class="link">{credibility.text}</a>
-          </p>
+          <CredChips />
           <p>
             After earning my Master's in Information Technology Management from UT Dallas,
             I built global experience across product management, security, and technology consulting.
