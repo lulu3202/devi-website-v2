@@ -44,19 +44,20 @@ const credChips = credibility.text.split(' · ');
       </div>
     </div>
 
-    <!-- The sunrise meadow painting, taped into the notebook like a print, with Devi's photo pinned on it -->
+    <!-- The ebook cover, taped into the notebook like a print, with hand-drawn notes and arrows
+         carrying its promise, and Devi's photo pinned on the corner -->
     <figure class="hero-print">
-      <div class="print-frame">
+      <a class="print-frame" href={`${base}/ebook/`} aria-label="Trustworthy AI Agents, the free ebook">
         <span class="print-tape" aria-hidden="true"></span>
         <img
-          src={`${base}/images/brand/devis-lab-site-hero-plain.jpg`}
-          alt=""
-          width="1920"
-          height="640"
+          src={`${base}/images/trustworthy-ai-agents-cover.webp`}
+          alt="Cover of the free ebook Trustworthy AI Agents"
+          width="800"
+          height="1200"
           loading="eager"
           fetchpriority="high"
         />
-      </div>
+      </a>
       <img class="print-photo" src={`${base}/images/profile.jpeg`} alt="Devi Priya K" width="800" height="800" />
       <span class="hand print-note print-note--a" aria-hidden="true">contain the model<svg viewBox="0 0 60 46"><path d="M4 2 C 10 26, 30 40, 54 42 M44 34 L54 42 L44 46" /></svg></span>
       <span class="hand print-note print-note--b" aria-hidden="true">then prove it works<svg viewBox="0 0 56 40"><path d="M52 38 C 40 20, 22 6, 4 4 M14 2 L4 4 L10 12" /></svg></span>
