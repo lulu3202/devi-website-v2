@@ -1,61 +1,67 @@
 ---
 import { credibility, positioning } from '@data/socials';
-import SocialPills from '@components/SocialPills.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
+// One highlight word per title (design system): the last word of the headline in brand-orange-ink.
+const words = positioning.headline.trim().split(' ');
+const lastWord = words.pop();
+const headlineStart = words.join(' ');
+
+// Credentials as chips. The first chip (the Claude certification) links to Credly.
+const credChips = credibility.text.split(' · ');
 ---
 
 <section class="hero">
-  <div class="hero-top">
-  <div class="container">
+  <!-- The sunrise meadow painting, shown at full strength as the page's one picture -->
+  <div class="hero-art" aria-hidden="true">
+    <img
+      src={`${base}/images/brand/devis-lab-site-hero-plain.jpg`}
+      alt=""
+      width="1920"
+      height="640"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
 
-    <!-- One soft pastel panel: eyebrow, headline, intro, pull line, credibility, buttons, photo.
-         No images (other than the portrait), gradients or shadows. -->
-    <div class="hero-panel">
-      <!-- Faded sunset wash inside the panel only -->
-      <div class="hero-wash" aria-hidden="true">
-        <img src={`${base}/images/brand/devis-lab-site-hero-plain.jpg`} alt="" width="1920" height="640" loading="eager" fetchpriority="high" />
+  <div class="container hero-grid">
+    <div class="hero-card">
+      <span class="t-label">{positioning.role}</span>
+      <h1 class="hero-title">
+        {headlineStart} <span class="hl">{lastWord}</span>
+      </h1>
+      <p class="hero-tagline">{positioning.intro}</p>
+      <p class="hero-pull">{positioning.pullLine}</p>
+
+      <ul class="cred-chips" role="list">
+        {credChips.map((chip, i) => (
+          <li>
+            {i === 0 ? (
+              <a href={credibility.href} target="_blank" rel="noopener noreferrer" class="chip chip-verified">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.2 1.6 2.7-.1.8 2.6 2.2 1.6-.9 2.6.9 2.6-2.2 1.6-.8 2.6-2.7-.1L10 18.5l-2.2-1.6-2.7.1-.8-2.6-2.2-1.6.9-2.6-.9-2.6 2.2-1.6.8-2.6 2.7.1z" fill="currentColor"/><path d="M6.5 10.2l2.3 2.3 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                {chip}
+              </a>
+            ) : (
+              <span class="chip">{chip}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <div class="hero-cta">
+        <a href={`${base}/ebook/`} class="btn btn-primary">Get the free ebook <span aria-hidden="true">→</span></a>
+        <a href="#series" class="btn btn-outline">Read the series</a>
       </div>
-      <div class="hero-copy">
-        <span class="t-label">{positioning.role}</span>
-        <h1 class="hero-title t-display">{positioning.headline}</h1>
-        <p class="hero-tagline">{positioning.intro}</p>
-        <p class="hero-pull"><span class="pull-mark">{positioning.pullLine}</span></p>
-        <p class="hero-cred">
-          <a href={credibility.href} target="_blank" rel="noopener noreferrer" class="link">{credibility.text}</a>
-        </p>
-        <div class="hero-cta">
-          <a href={`${base}/ebook/`} class="btn btn-primary">Get the free ebook</a>
-          <a href="https://medium.com/towards-artificial-intelligence/the-hidden-architecture-problem-behind-ai-agents-ecca362a958a" class="btn btn-outline">Read the series</a>
-        </div>
-      </div>
+    </div>
+
+    <figure class="hero-photo">
       <img
-        class="hero-avatar"
         src={`${base}/images/profile.jpeg`}
         alt="Devi Priya K"
-        width="200"
-        height="200"
+        width="800"
+        height="800"
       />
-    </div>
-
-  </div>
-  </div>
-
-  <div class="container">
-    <!-- Below the fold -->
-    <div class="hero-more">
-      <div class="hero-learn">
-        <p class="hero-learn-label t-label">What you'll find here</p>
-        <ul>
-          <li>Real agentic AI builds, architecture decisions included</li>
-          <li>Honest breakdowns of what worked and what didn't</li>
-          <li>A free ebook and open-source code for every post</li>
-        </ul>
-      </div>
-
-      <SocialPills />
-    </div>
-
+    </figure>
   </div>
 </section>

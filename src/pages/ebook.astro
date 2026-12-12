@@ -2,7 +2,11 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SeriesCards from '@components/SeriesCards.astro';
 import FollowStrip from '@components/FollowStrip.astro';
-import { codeRepoUrl, ebookPdfPath } from '@data/series';
+import { codeRepoUrl, ebookPdfPath, scorecard } from '@data/series';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Facts shown as chips under the title. Page count from the current PDF (edition 1.0).
+const facts = ['Free PDF', 'No sign-up', '87 pages', 'Five pillars, one per chapter'];
 
 // Pillar colours from the Devi's Lab design system. Pillars are never numbered.
 const pillars = [
@@ -24,64 +28,98 @@ const pillars = [
     <div class="container ebook-hero-inner">
       <div class="ebook-hero-text">
         <span class="t-label">Free ebook</span>
-        <h1>Trustworthy AI Agents: the free ebook</h1>
+        <h1>Trustworthy AI <span class="hl">Agents</span></h1>
         <p class="ebook-promise">Don't trust the model. Contain it. Then prove it works.</p>
         <p class="ebook-intro">
           A practical guide to building AI agents you can trust, using one real agent with
-          real code and real runs. Five pillars, one per chapter.
+          real code and real runs.
         </p>
-        <a href={ebookPdfPath} class="btn btn-primary ebook-download">Download it free (no sign-up)</a>
+        <p class="ebook-author">
+          <img src={`${base}/images/profile.jpeg`} alt="" width="40" height="40" loading="lazy" />
+          <span>By <strong>Devi Priya K</strong>, Claude Certified Architect – Professional, ex-Microsoft</span>
+        </p>
+        <ul class="cred-chips" role="list">
+          {facts.map((f) => <li><span class="chip">{f}</span></li>)}
+        </ul>
+        <div class="hero-cta">
+          <a href={ebookPdfPath} class="btn btn-primary btn-lg">Download it free <span aria-hidden="true">↓</span></a>
+          <a href="#signup" class="btn btn-ghost">Get edition 1.1 first</a>
+        </div>
       </div>
 
-      <div class="ebook-form" id="signup">
-        <h2>Get new editions</h2>
-        <p>Want edition 1.1 and what I build next on trustworthy agents? Leave your email.</p>
-        <!-- Kit sign-up form (embed provided by Kit; do not edit) -->
-        <script is:inline async data-uid="15006d8e51" src="https://devi-s-lab.kit.com/15006d8e51/index.js"></script>
+      <div class="ebook-cover-stage">
+        <img
+          class="ebook-cover-img"
+          src="/images/trustworthy-ai-agents-cover.webp"
+          alt="Trustworthy AI Agents by Devi Priya K, free ebook cover"
+          width="800"
+          height="1200"
+          loading="eager"
+        />
       </div>
-
-      <!-- Book cover -->
-      <img
-        class="ebook-cover-img"
-        src="/images/trustworthy-ai-agents-cover.webp"
-        alt="Trustworthy AI Agents by Devi Priya K, free ebook cover"
-        width="800"
-        height="1200"
-        loading="eager"
-      />
     </div>
   </section>
 
   <section class="section">
-    <div class="container ebook-narrow">
-      <h2>The five pillars</h2>
-      <ul class="ebook-pillars" role="list">
+    <div class="container">
+      <div class="section-header section-header--left">
+        <span class="t-label">Inside the book</span>
+        <h2>The five pillars</h2>
+        <p>For builders, architects and leaders shipping AI agents.</p>
+      </div>
+      <ul class="pillar-grid" role="list">
         {pillars.map((p) => (
-          <li>
-            <span class="ebook-pillar-dot" style={`background: ${p.color};`} aria-hidden="true"></span>
-            <p><strong>{p.name}:</strong> {p.line}</p>
+          <li class="pillar-tile" style={`--pillar: ${p.color};`}>
+            <span class="pillar-tag"><span class="pillar-dot" aria-hidden="true"></span>{p.name}</span>
+            <p>{p.line.charAt(0).toUpperCase() + p.line.slice(1)}</p>
           </li>
         ))}
       </ul>
-
-      <h2>Who it's for</h2>
-      <p class="ebook-who">Builders, architects and leaders shipping AI agents.</p>
     </div>
   </section>
 
-  <section class="section band">
+  <section class="section-sm">
+    <div class="container ebook-pair">
+      <article class="tile tile-score">
+        <span class="t-label">Score your own agent out of {scorecard.outOf}</span>
+        <p class="score" aria-label={`From ${scorecard.before} out of ${scorecard.outOf} to ${scorecard.after} out of ${scorecard.outOf}`}>
+          <span class="score-before">{scorecard.before}<small>/{scorecard.outOf}</small></span>
+          <span class="score-arrow" aria-hidden="true">→</span>
+          <span class="score-after">{scorecard.after}<small>/{scorecard.outOf}</small></span>
+        </p>
+        <p class="tile-text">
+          The book's checklist as a Claude Code skill. Run <code>{scorecard.command}</code> on your agent; mine went
+          from {scorecard.before}/{scorecard.outOf} to {scorecard.after}/{scorecard.outOf} after one round of fixes.
+        </p>
+        <a href={scorecard.repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Get the scorecard skill <span aria-hidden="true">→</span></a>
+      </article>
+
+      <div class="tile ebook-form" id="signup">
+        <span class="t-label">Optional</span>
+        <h2>Get edition 1.1 first</h2>
+        <p>The book is free with no sign-up. Leave your email only if you want the next edition and what I build next.</p>
+        <!-- Kit sign-up form (embed provided by Kit; do not edit). Its look is restyled in global.css (.ebook-form .formkit-*) -->
+        <script is:inline async data-uid="15006d8e51" src="https://devi-s-lab.kit.com/15006d8e51/index.js"></script>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-plain">
     <div class="container">
-      <div class="section-header" style="text-align: left;">
+      <div class="section-header section-header--left">
         <span class="t-label">The series</span>
-        <h2 style="margin-top: var(--space-2);">Read the series so far</h2>
+        <h2>Read the series so far</h2>
       </div>
       <SeriesCards showEbook={false} />
 
       <div class="ebook-code">
-        <h2>See the code</h2>
-        <p>The agent from the book, open source.</p>
+        <div>
+          <h3>See the code</h3>
+          <p>Every chapter is tested on one open-source agent.</p>
+        </div>
         <a href={codeRepoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-          lulu3202/access-request-agent on GitHub
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg>
+          lulu3202/access-request-agent
         </a>
       </div>
     </div>
@@ -95,102 +133,51 @@ const pillars = [
 </BaseLayout>
 
 <style>
-  .ebook-hero {
-    padding: var(--space-5) 0;
-    border-bottom: 1px solid var(--line);
-  }
-  /* Mobile: text, form, cover. Desktop: text across the top, then form and cover side by side. */
-  .ebook-hero-inner {
+  .ebook-hero { padding: var(--space-6) 0 var(--space-7); background: var(--ground-warm); border-bottom: 1px solid var(--line); }
+  .ebook-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: center; }
+  .ebook-hero-text h1 { margin: var(--space-2) 0 var(--space-3); font-size: clamp(40px, 6vw, 64px); line-height: 1.02; letter-spacing: -0.03em; }
+  .ebook-promise { font-size: clamp(20px, 2.2vw, 24px); font-weight: 700; line-height: 1.3; color: var(--ink); margin: 0 0 var(--space-3); letter-spacing: -0.01em; }
+  .ebook-intro { max-width: 52ch; margin: 0 0 var(--space-4); }
+  .ebook-author { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-small); color: var(--ink-muted); margin: 0 0 var(--space-4); }
+  .ebook-author img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ground); flex: none; }
+  .ebook-author strong { color: var(--ink); }
+  .ebook-hero-text .cred-chips { margin-bottom: var(--space-5); }
+
+  /* The cover sits on a crop of the sunrise painting */
+  .ebook-cover-stage {
+    position: relative;
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 5vw, 56px);
+    background: url('/images/brand/devis-lab-site-hero-plain.jpg') 70% 40% / cover no-repeat;
     display: grid;
-    grid-template-columns: 1fr;
-    grid-template-areas: "text" "form" "cover";
-    gap: var(--space-4);
-    align-items: start;
-  }
-  .ebook-hero-text { grid-area: text; }
-  .ebook-form { grid-area: form; }
-  .ebook-cover-img { grid-area: cover; }
-  /* Less space between the hero and the next section */
-  .ebook-hero + .section { padding-top: var(--space-6); }
-  .ebook-hero-text h1 { margin: var(--space-2) 0 var(--space-3); }
-  .ebook-promise {
-    font-family: var(--font-heading);
-    font-size: var(--text-h3);
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--ink);
-    margin: 0 0 var(--space-3);
-  }
-  .ebook-intro { max-width: 60ch; margin: 0; }
-  .ebook-download { margin-top: var(--space-4); }
-  .ebook-form { max-width: 560px; min-height: 120px; }
-  .ebook-form h2 { margin: 0 0 var(--space-2); }
-  .ebook-form p { margin: 0 0 var(--space-3); }
-
-  .ebook-cover {
-    aspect-ratio: 2 / 3;
+    place-items: center;
+    max-width: 480px;
     width: 100%;
-    max-width: 320px;
-    margin: 0 auto;
-    border: 2px dashed var(--band-line);
-    border-radius: var(--radius-md);
-    background: var(--band);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2);
-    text-align: center;
-    padding: var(--space-4);
+    justify-self: center;
   }
-  .ebook-cover .t-label { color: var(--ink); }
-  .ebook-cover-note { font-size: var(--text-small); color: var(--ink-muted); }
+  .ebook-cover-img { width: 100%; max-width: 300px; height: auto; border-radius: 10px; border: 1px solid rgba(38, 38, 38, 0.12); transform: rotate(-2deg); transition: transform 300ms ease; }
+  .ebook-cover-stage:hover .ebook-cover-img { transform: rotate(0deg) translateY(-4px); }
 
-  .ebook-narrow { max-width: calc(var(--width-article) + 2 * var(--gutter)); }
-  .ebook-narrow h2 { margin: 0 0 var(--space-4); }
-  .ebook-pillars { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: grid; gap: var(--space-3); }
-  .ebook-pillars li {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    padding: var(--space-3) var(--space-4);
-    background: var(--ground);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-  }
-  .ebook-pillars p { margin: 0; }
-  .ebook-pillar-dot {
-    flex: none;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-  }
-  .ebook-who { font-size: 21px; margin: 0; }
+  .pillar-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .pillar-tile { background: color-mix(in srgb, var(--pillar) 9%, var(--ground)); border: 1px solid color-mix(in srgb, var(--pillar) 22%, var(--ground)); border-radius: var(--radius-md); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+  .pillar-tile .pillar-tag { font-size: var(--text-small); }
+  .pillar-tile p { margin: 0; font-size: var(--text-small); line-height: 1.5; color: var(--ink); }
 
-  .ebook-code { margin-top: var(--space-6); }
-  .ebook-code h2 { margin-bottom: var(--space-2); }
-  .ebook-code p { margin: 0 0 var(--space-4); color: var(--ink-muted); }
+  .ebook-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .ebook-form h2 { margin: var(--space-2) 0 var(--space-2); font-size: var(--text-h3); }
+  .ebook-form p { margin: 0 0 var(--space-3); color: var(--ink-muted); font-size: var(--text-small); }
+
+  .ebook-code { margin-top: var(--space-5); display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; justify-content: space-between; padding: var(--space-4) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--ground); }
+  .ebook-code h3 { margin: 0 0 var(--space-1); }
+  .ebook-code p { margin: 0; color: var(--ink-muted); font-size: var(--text-small); }
   .ebook-code .btn { white-space: normal; line-height: 1.3; }
 
-  @media (min-width: 900px) {
-    .ebook-hero-inner {
-      grid-template-columns: minmax(0, 560px) 320px;
-      grid-template-areas: "text text" "form cover";
-      column-gap: var(--space-7);
-      row-gap: var(--space-5);
-    }
-    .ebook-cover { margin: 0; }
-  }
   .ebook-also { padding-top: var(--space-4); padding-bottom: var(--space-4); }
   .ebook-also p { margin: 0; font-size: var(--text-small); color: var(--ink-muted); }
-  .ebook-cover-img {
-    display: block;
-    width: 100%;
-    max-width: 220px;
-    height: auto;
-    margin: 0;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--band-line);
+
+  @media (min-width: 900px) {
+    .ebook-hero-inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-7); }
+    .ebook-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   }
-  @media (min-width: 900px) { .ebook-cover-img { max-width: 320px; } }
+  @media (prefers-reduced-motion: reduce) { .ebook-cover-img { transform: none !important; } }
 </style>

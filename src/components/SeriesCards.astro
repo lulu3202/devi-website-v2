@@ -1,6 +1,7 @@
 ---
 // Cards for the Trustworthy AI Agents series. Data lives in src/data/series.ts.
-import { seriesPosts, ebookPath } from '@data/series';
+// Each card carries its pillar colour as a small dot beside the label (no coloured borders).
+import { seriesPosts, ebookPath, pillarColors } from '@data/series';
 
 interface Props { showEbook?: boolean }
 const { showEbook = true } = Astro.props;
@@ -9,23 +10,33 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <div class="series-grid">
   {seriesPosts.map((post) => (
-    <article class="card series-card">
-      <span class="t-label">{post.label} · {post.publication}</span>
+    <article class="card series-card" style={`--pillar: ${pillarColors[post.label] ?? '#5b3a73'};`}>
+      <span class="pillar-tag"><span class="pillar-dot" aria-hidden="true"></span>{post.label}<span class="pillar-pub">· {post.publication}</span></span>
       <h3 class="card-title">
         <a href={post.url} target="_blank" rel="noopener noreferrer" class="series-card-link">{post.title}</a>
       </h3>
       {post.summary && <p class="card-desc">{post.summary}</p>}
-      <span class="series-card-cta" aria-hidden="true">Read the post →</span>
+      <span class="series-card-cta" aria-hidden="true">Read the post <span class="arrow">→</span></span>
     </article>
   ))}
   {showEbook && (
-    <article class="card card-featured series-card">
-      <span class="t-label">Free ebook</span>
-      <h3 class="card-title">
-        <a href={`${base}${ebookPath}`} class="series-card-link">Trustworthy AI Agents</a>
-      </h3>
-      <p class="card-desc">Five pillars, one real agent, real code and runs.</p>
-      <span class="series-card-cta" aria-hidden="true">Get it free →</span>
+    <article class="card series-card series-card--ebook">
+      <img
+        class="series-ebook-cover"
+        src={`${base}/images/trustworthy-ai-agents-cover.webp`}
+        alt=""
+        width="800"
+        height="1200"
+        loading="lazy"
+      />
+      <div class="series-ebook-body">
+        <span class="t-label">Free ebook · all six posts in one place</span>
+        <h3 class="card-title">
+          <a href={`${base}${ebookPath}`} class="series-card-link">Trustworthy AI Agents</a>
+        </h3>
+        <p class="card-desc">Five pillars, one real agent, real code and runs.</p>
+        <span class="btn btn-primary btn-sm" aria-hidden="true">Get it free <span class="arrow">→</span></span>
+      </div>
     </article>
   )}
 </div>

@@ -3,6 +3,8 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Hero from '@components/Hero.astro';
 import SeriesCards from '@components/SeriesCards.astro';
 import FollowStrip from '@components/FollowStrip.astro';
+import SocialPills from '@components/SocialPills.astro';
+import { scorecard } from '@data/series';
 ---
 
 <BaseLayout
@@ -11,12 +13,50 @@ import FollowStrip from '@components/FollowStrip.astro';
 >
   <Hero />
 
+  <!-- Proof: the scorecard result, what's here, where to follow (bento row) -->
+  <section class="section-sm proof">
+    <div class="container bento">
+      <article class="tile tile-score">
+        <span class="t-label">Score your own agent out of {scorecard.outOf}</span>
+        <p class="score" aria-label={`From ${scorecard.before} out of ${scorecard.outOf} to ${scorecard.after} out of ${scorecard.outOf}`}>
+          <span class="score-before">{scorecard.before}<small>/{scorecard.outOf}</small></span>
+          <span class="score-arrow" aria-hidden="true">→</span>
+          <span class="score-after">{scorecard.after}<small>/{scorecard.outOf}</small></span>
+        </p>
+        <div class="score-bar" aria-hidden="true">
+          <span class="score-bar-before" style={`width: ${(scorecard.before / scorecard.outOf) * 100}%`}></span>
+          <span class="score-bar-after" style={`width: ${(scorecard.after / scorecard.outOf) * 100}%`}></span>
+        </div>
+        <p class="tile-text">
+          My own agent went from {scorecard.before}/{scorecard.outOf} to {scorecard.after}/{scorecard.outOf} after one round of fixes.
+          Run <code>{scorecard.command}</code> in Claude Code to score yours against the five pillars.
+        </p>
+        <a href={scorecard.repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Get the scorecard skill <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="tile tile-learn">
+        <span class="t-label">What you'll find here</span>
+        <ul class="tick-list" role="list">
+          <li>Real agentic AI builds, architecture decisions included</li>
+          <li>Honest breakdowns of what worked and what didn't</li>
+          <li>A free ebook and open-source code for every post</li>
+        </ul>
+      </article>
+
+      <article class="tile tile-follow">
+        <span class="t-label">Find me on</span>
+        <SocialPills />
+      </article>
+    </div>
+  </section>
+
   <!-- Start here: series -->
-  <section class="section" style="padding-top: 0;">
+  <section class="section" id="series">
     <div class="container">
-      <div class="section-header" style="text-align: left;">
+      <div class="section-header section-header--left">
         <span class="t-label">Start here</span>
-        <h2 style="margin-top: var(--space-2);">The Trustworthy AI Agents series</h2>
+        <h2>The Trustworthy AI Agents series</h2>
+        <p>Six posts, one per pillar, each tested on the same open-source agent.</p>
       </div>
       <SeriesCards />
     </div>

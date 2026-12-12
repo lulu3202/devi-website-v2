@@ -56,3 +56,22 @@ export const ebookPath = '/ebook/';
 // Public address of the ebook PDF. Never change it: new editions replace the file in public/ebook/.
 export const ebookPdfPath = '/ebook/trustworthy-ai-agents.pdf';
 export const codeRepoUrl = 'https://github.com/lulu3202/access-request-agent';
+
+// Pillar colours from the Devi's Lab design system (also used on /ebook/). "Intro" uses the plum.
+export const pillarColors: Record<string, string> = {
+  Intro: '#5b3a73',
+  Design: '#3d5aa8',
+  Control: '#6b2fd6',
+  Recover: '#e0a020',
+  Prove: '#2fa08c',
+  Operate: '#f2622e',
+};
+
+// The scorecard skill (Claude Code) that scores an agent against the five pillars.
+export const scorecard = {
+  repoUrl: 'https://github.com/lulu3202/trustworthy-agent-scorecard',
+  command: '/agent-scorecard',
+  before: 4,
+  after: 15,
+  outOf: 25,
+};
